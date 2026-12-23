@@ -17,6 +17,9 @@ const (
 	MaxChecksLimit     = 500
 )
 
+// ErrNotFound re-exports the repository sentinel so handlers only depend on service.
+var ErrNotFound = repository.ErrNotFound
+
 // ValidationError reports invalid user input so callers can map it to HTTP 400.
 type ValidationError struct {
 	Message string
