@@ -1,0 +1,36 @@
+# Version control
+.git
+.gitignore
+
+# Environment files and secrets
+.env
+.env.*
+
+# Local binaries and build artifacts
+bin/
+dist/
+server
+*.exe
+*.test
+
+# Test and coverage files
+*.out
+coverage.txt
+coverage.html
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docs and container metadata not needed inside the image
+*.md
+Dockerfile
+.dockerignore
+docker-compose.yml

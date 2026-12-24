@@ -17,5 +17,20 @@ services:
       retries: 10
     restart: unless-stopped
 
+  app:
+    build: .
+    container_name: uptime-monitor-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-uptime_monitor}?sslmode=disable
+      PORT: "8080"
+      RUN_MIGRATIONS: "true"
+      ENABLE_WORKER: "true"
+    ports:
+      - "${PORT:-8080}:8080"
+    restart: unless-stopped
+
 volumes:
   pgdata:
