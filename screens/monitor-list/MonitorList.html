@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitors — PulseWatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script>
+    try {
+      if (localStorage.getItem('pw-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex flex-col">
+    <!-- App Header -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="MonitorList.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+            </span>
+            <span class="font-headline text-headline-md" data-design-text-token="headline-md">PulseWatch</span>
+          </a>
+
+          <div class="hidden sm:inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-light-up dark:bg-dark-up" aria-hidden="true"></span>
+            <span class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">5 UP · 1 DOWN</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button
+            id="theme-toggle"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Toggle color theme"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+          >
+            <span id="theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a
+            href="../add-monitor/AddMonitor.html"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Add monitor</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl sm:py-section">
+      <!-- Page Title & Filter Bar -->
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-lg mb-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Monitors</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+            Live endpoint availability and 24-hour response latency across your services.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter monitors by status">
+          <button
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span data-design-text-token="label-lg">All</span>
+            <span class="font-label text-label-sm tabular-nums opacity-85" data-design-text-token="label-sm">6</span>
+          </button>
+          <button
+            type="button"
+            data-filter="up"
+            aria-pressed="false"
+            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="w-2 h-2 rounded-full bg-light-up dark:bg-dark-up" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Up</span>
+            <span class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">5</span>
+          </button>
+          <button
+            type="button"
+            data-filter="down"
+            aria-pressed="false"
+            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="w-2 h-2 rounded-full bg-light-down dark:bg-dark-down" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Down</span>
+            <span class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">1</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Monitor Cards Grid -->
+      <section aria-label="Monitor list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Card 1: Package Registry (Up) -->
+        <!-- COMPONENT: card-interactive -->
+        <a
+          href="../monitor-detail/MonitorDetail.html"
+          data-status="up"
+          data-component-id="card-interactive"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="monitor-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+        >
+          <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Package Registry</h2>
+              <p class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-md">https://registry.pulse.dev/health</p>
+            </div>
+            <!-- COMPONENT: badge-up -->
+            <span
+              data-component-id="badge-up"
+              data-component-type="badge"
+              data-component-variant="success"
+              role="status"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-up-container dark:bg-dark-up-container text-light-on-up-container dark:text-dark-on-up-container shrink-0"
+            >
+              <span class="w-2 h-2 rounded-full bg-light-up dark:bg-dark-up" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Up</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Response</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">84 ms</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">24h uptime</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">99.98%</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs text-right">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Interval</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">1m</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2: CI Runner Gateway (Down) -->
+        <!-- COMPONENT: card-interactive -->
+        <a
+          href="../monitor-detail/MonitorDetail.html"
+          data-status="down"
+          data-component-id="card-interactive"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="monitor-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+        >
+          <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">CI Runner Gateway</h2>
+              <p class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-md">https://ci.pulse.dev/api/v1/ping</p>
+            </div>
+            <!-- COMPONENT: badge-down -->
+            <span
+              data-component-id="badge-down"
+              data-component-type="badge"
+              data-component-variant="error"
+              role="status"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-down-container dark:bg-dark-down-container text-light-on-down-container dark:text-dark-on-down-container shrink-0"
+            >
+              <span class="w-2 h-2 rounded-full bg-light-down dark:bg-dark-down" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Down</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Response</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-down dark:text-dark-down" data-design-text-token="mono-md">Timeout</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">24h uptime</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">97.42%</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs text-right">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Interval</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">1m</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3: Docs Portal (Up) -->
+        <!-- COMPONENT: card-interactive -->
+        <a
+          href="../monitor-detail/MonitorDetail.html"
+          data-status="up"
+          data-component-id="card-interactive"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="monitor-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+        >
+          <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Docs Portal</h2>
+              <p class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-md">https://docs.pulse.dev</p>
+            </div>
+            <!-- COMPONENT: badge-up -->
+            <span
+              data-component-id="badge-up"
+              data-component-type="badge"
+              data-component-variant="success"
+              role="status"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-up-container dark:bg-dark-up-container text-light-on-up-container dark:text-dark-on-up-container shrink-0"
+            >
+              <span class="w-2 h-2 rounded-full bg-light-up dark:bg-dark-up" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Up</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Response</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">118 ms</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">24h uptime</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">100.00%</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs text-right">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Interval</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">5m</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4: Status Page (Up) -->
+        <!-- COMPONENT: card-interactive -->
+        <a
+          href="../monitor-detail/MonitorDetail.html"
+          data-status="up"
+          data-component-id="card-interactive"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="monitor-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+        >
+          <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Status Page</h2>
+              <p class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-md">https://status.pulse.dev</p>
+            </div>
+            <!-- COMPONENT: badge-up -->
+            <span
+              data-component-id="badge-up"
+              data-component-type="badge"
+              data-component-variant="success"
+              role="status"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-up-container dark:bg-dark-up-container text-light-on-up-container dark:text-dark-on-up-container shrink-0"
+            >
+              <span class="w-2 h-2 rounded-full bg-light-up dark:bg-dark-up" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Up</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Response</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">62 ms</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">24h uptime</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">100.00%</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs text-right">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Interval</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">5m</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 5: Auth Edge (Up) -->
+        <!-- COMPONENT: card-interactive -->
+        <a
+          href="../monitor-detail/MonitorDetail.html"
+          data-status="up"
+          data-component-id="card-interactive"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="monitor-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+        >
+          <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Auth Edge</h2>
+              <p class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-md">https://auth.pulse.dev/.well-known/jwks.json</p>
+            </div>
+            <!-- COMPONENT: badge-up -->
+            <span
+              data-component-id="badge-up"
+              data-component-type="badge"
+              data-component-variant="success"
+              role="status"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-up-container dark:bg-dark-up-container text-light-on-up-container dark:text-dark-on-up-container shrink-0"
+            >
+              <span class="w-2 h-2 rounded-full bg-light-up dark:bg-dark-up" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Up</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Response</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">95 ms</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">24h uptime</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">99.95%</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs text-right">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Interval</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">1m</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 6: Webhook Relay (Up) -->
+        <!-- COMPONENT: card-interactive -->
+        <a
+          href="../monitor-detail/MonitorDetail.html"
+          data-status="up"
+          data-component-id="card-interactive"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="monitor-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+        >
+          <header class="flex items-start justify-between gap-gutter-md mb-gutter-lg">
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <h2 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Webhook Relay</h2>
+              <p class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-md">https://hooks.pulse.dev/healthz</p>
+            </div>
+            <!-- COMPONENT: badge-up -->
+            <span
+              data-component-id="badge-up"
+              data-component-type="badge"
+              data-component-variant="success"
+              role="status"
+              class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-up-container dark:bg-dark-up-container text-light-on-up-container dark:text-dark-on-up-container shrink-0"
+            >
+              <span class="w-2 h-2 rounded-full bg-light-up dark:bg-dark-up" aria-hidden="true"></span>
+              <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Up</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Response</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">156 ms</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">24h uptime</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">99.84%</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs text-right">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Interval</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">5m</span>
+            </div>
+          </div>
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      function syncThemeIcon() {
+        var isDark = document.documentElement.classList.contains('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      syncThemeIcon();
+      themeBtn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('pw-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncThemeIcon();
+      });
+
+      var filterBtns = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('.monitor-card');
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change'
+              : 'filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change';
+          });
+          cards.forEach(function (card) {
+            var status = card.getAttribute('data-status');
+            if (filter === 'all' || status === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
