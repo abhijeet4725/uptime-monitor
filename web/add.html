@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Monitor — PulseWatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script>
+    try {
+      if (localStorage.getItem('pw-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex flex-col">
+    <!-- App Header -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+            </span>
+            <span class="font-headline text-headline-md" data-design-text-token="headline-md">PulseWatch</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button
+            id="theme-toggle"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Toggle color theme"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+          >
+            <span id="theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Focused Form Content -->
+    <main class="flex-1 max-w-xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl sm:py-section">
+      <nav aria-label="Breadcrumb" class="mb-gutter-lg">
+        <a href="index.html" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to monitors</span>
+        </a>
+      </nav>
+
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg sm:p-gutter-xl shadow-sm"
+      >
+        <header class="mb-gutter-xl flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg">Add monitor</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Track an HTTP or HTTPS endpoint and view its uptime and check history.
+          </p>
+        </header>
+
+        <form id="add-monitor-form" class="flex flex-col gap-gutter-lg" novalidate>
+          <!-- Monitor Name -->
+          <!-- COMPONENT: input-field-text -->
+          <label
+            data-component-id="input-field-text"
+            data-component-type="input-field"
+            data-component-variant="text"
+            class="flex flex-col gap-gutter-xs"
+          >
+            <span class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Name</span>
+            <input
+              id="monitor-name"
+              type="text"
+              required
+              placeholder="e.g. Production API"
+              aria-describedby="name-hint"
+              class="w-full px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary-container dark:focus:ring-dark-primary-container focus:outline-none transition-colors duration-state-change ease-state-change"
+            >
+            <span id="name-hint" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">A short, recognizable label for your dashboard.</span>
+          </label>
+
+          <!-- Endpoint URL -->
+          <!-- COMPONENT: input-field-icon -->
+          <label
+            data-component-id="input-field-icon"
+            data-component-type="input-field"
+            data-component-variant="with-icon"
+            class="flex flex-col gap-gutter-xs"
+          >
+            <span class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">URL</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-headline-md text-light-on-surface-variant dark:text-dark-on-surface-variant pointer-events-none" aria-hidden="true">link</span>
+              <input
+                id="monitor-url"
+                type="url"
+                required
+                placeholder="https://api.pulse.dev/health"
+                inputmode="url"
+                aria-describedby="url-hint"
+                class="w-full pl-10 pr-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary dark:focus:border-dark-primary focus:ring-2 focus:ring-light-primary-container dark:focus:ring-dark-primary-container focus:outline-none transition-colors duration-state-change ease-state-change"
+              >
+            </div>
+            <span id="url-hint" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">2xx or 3xx within 10 seconds</span>
+          </label>
+
+          <!-- Check Interval Segmented Control -->
+          <fieldset class="flex flex-col gap-gutter-xs">
+            <legend class="font-body text-label-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-xs" data-design-text-token="label-lg">Check interval</legend>
+            <div class="grid grid-cols-5 gap-gutter-sm" role="radiogroup" aria-label="Check interval">
+              <button
+                type="button"
+                data-interval="30s"
+                data-seconds="30"
+                aria-checked="false"
+                role="radio"
+                class="interval-btn min-h-[44px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="mono-md">30s</span>
+              </button>
+              <button
+                type="button"
+                data-interval="1m"
+                data-seconds="60"
+                aria-checked="true"
+                role="radio"
+                class="interval-btn min-h-[44px] rounded-md bg-light-primary dark:bg-dark-primary border border-light-primary dark:border-dark-primary font-mono text-mono-md text-light-on-primary dark:text-dark-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="mono-md">1m</span>
+              </button>
+              <button
+                type="button"
+                data-interval="5m"
+                data-seconds="300"
+                aria-checked="false"
+                role="radio"
+                class="interval-btn min-h-[44px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="mono-md">5m</span>
+              </button>
+              <button
+                type="button"
+                data-interval="15m"
+                data-seconds="900"
+                aria-checked="false"
+                role="radio"
+                class="interval-btn min-h-[44px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="mono-md">15m</span>
+              </button>
+              <button
+                type="button"
+                data-interval="30m"
+                data-seconds="1800"
+                aria-checked="false"
+                role="radio"
+                class="interval-btn min-h-[44px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+              >
+                <span data-design-text-token="mono-md">30m</span>
+              </button>
+            </div>
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">How often PulseWatch pings your endpoint.</span>
+          </fieldset>
+
+          <!-- Form Feedback -->
+          <div id="form-feedback" hidden role="alert" class="rounded-md px-gutter-md py-gutter-sm bg-light-down-container dark:bg-dark-down-container text-light-on-down-container dark:text-dark-on-down-container flex items-center gap-gutter-sm">
+            <span id="feedback-icon" class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">error</span>
+            <span id="feedback-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <!-- COMPONENT: button-secondary -->
+            <a
+              href="index.html"
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+            >
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Cancel</span>
+            </a>
+
+            <!-- COMPONENT: button-primary -->
+            <button
+              id="submit-btn"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity duration-state-change ease-state-change"
+            >
+              <span id="submit-label" class="font-body text-label-lg" data-design-text-token="label-lg">Create monitor</span>
+            </button>
+          </div>
+        </form>
+      </article>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const PW = window.PulseWatch;
+      PW.initThemeToggle();
+
+      let selectedSeconds = 60;
+      const intervalBtns = document.querySelectorAll('.interval-btn');
+      const activeClass = 'interval-btn min-h-[44px] rounded-md bg-light-primary dark:bg-dark-primary border border-light-primary dark:border-dark-primary font-mono text-mono-md text-light-on-primary dark:text-dark-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change';
+      const inactiveClass = 'interval-btn min-h-[44px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change';
+
+      intervalBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectedSeconds = Number(btn.getAttribute('data-seconds'));
+          intervalBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.className = active ? activeClass : inactiveClass;
+          });
+        });
+      });
+
+      const form = document.getElementById('add-monitor-form');
+      const nameInput = document.getElementById('monitor-name');
+      const urlInput = document.getElementById('monitor-url');
+      const feedback = document.getElementById('form-feedback');
+      const feedbackText = document.getElementById('feedback-text');
+      const submitBtn = document.getElementById('submit-btn');
+      const submitLabel = document.getElementById('submit-label');
+
+      function showError(msg) {
+        feedbackText.textContent = msg;
+        feedback.removeAttribute('hidden');
+      }
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        feedback.setAttribute('hidden', '');
+
+        const name = nameInput.value.trim();
+        const url = urlInput.value.trim();
+
+        submitBtn.disabled = true;
+        submitLabel.textContent = 'Creating…';
+
+        try {
+          await PW.apiRequest('/monitors', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: name,
+              url: url,
+              interval_seconds: selectedSeconds,
+            }),
+          });
+          window.location.href = 'index.html';
+        } catch (err) {
+          showError(err.message || 'Failed to create monitor.');
+          submitBtn.disabled = false;
+          submitLabel.textContent = 'Create monitor';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

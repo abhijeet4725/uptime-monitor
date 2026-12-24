@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitors — PulseWatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script>
+    try {
+      if (localStorage.getItem('pw-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex flex-col">
+    <!-- App Header -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+            </span>
+            <span class="font-headline text-headline-md" data-design-text-token="headline-md">PulseWatch</span>
+          </a>
+
+          <div id="header-summary" hidden class="hidden sm:inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span id="header-summary-dot" class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
+            <span id="header-summary-text" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm"></span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button
+            id="theme-toggle"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Toggle color theme"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+          >
+            <span id="theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a
+            href="add.html"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Add monitor</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl sm:py-section">
+      <!-- Page Title & Filter Bar -->
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-lg mb-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Monitors</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
+            Live endpoint availability and recent response times across your services.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter monitors by status">
+          <button
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span data-design-text-token="label-lg">All</span>
+            <span id="count-all" class="font-label text-label-sm tabular-nums opacity-85" data-design-text-token="label-sm">0</span>
+          </button>
+          <button
+            type="button"
+            data-filter="up"
+            aria-pressed="false"
+            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="w-2 h-2 rounded-full bg-light-up dark:bg-dark-up" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Up</span>
+            <span id="count-up" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">0</span>
+          </button>
+          <button
+            type="button"
+            data-filter="down"
+            aria-pressed="false"
+            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="w-2 h-2 rounded-full bg-light-down dark:bg-dark-down" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Down</span>
+            <span id="count-down" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">0</span>
+          </button>
+          <button
+            type="button"
+            data-filter="pending"
+            aria-pressed="false"
+            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change"
+          >
+            <span class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
+            <span data-design-text-token="label-lg">Pending</span>
+            <span id="count-pending" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">0</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Error Banner -->
+      <div id="list-error" hidden role="alert" class="mb-gutter-lg rounded-lg border border-light-down dark:border-dark-down bg-light-down-container dark:bg-dark-down-container text-light-on-down-container dark:text-dark-on-down-container px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">error</span>
+          <span id="list-error-text" class="font-body text-body-md"></span>
+        </div>
+        <button id="retry-btn" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          Retry
+        </button>
+      </div>
+
+      <!-- Loading State -->
+      <div id="list-loading" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center">
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Loading monitors…</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="list-empty" hidden class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">No monitors yet</p>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">Add an HTTP or HTTPS endpoint to start tracking its availability and response times.</p>
+        <a href="add.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 font-body text-label-lg transition-opacity duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          <span>Add monitor</span>
+        </a>
+      </div>
+
+      <!-- Filtered Empty State -->
+      <div id="list-filter-empty" hidden class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center">
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No monitors match this filter.</p>
+      </div>
+
+      <!-- Monitor Cards Grid -->
+      <section id="monitor-grid" hidden aria-label="Monitor list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const PW = window.PulseWatch;
+      PW.initThemeToggle();
+
+      const headerSummary = document.getElementById('header-summary');
+      const headerSummaryDot = document.getElementById('header-summary-dot');
+      const headerSummaryText = document.getElementById('header-summary-text');
+      const countAll = document.getElementById('count-all');
+      const countUp = document.getElementById('count-up');
+      const countDown = document.getElementById('count-down');
+      const countPending = document.getElementById('count-pending');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const errorBox = document.getElementById('list-error');
+      const errorText = document.getElementById('list-error-text');
+      const retryBtn = document.getElementById('retry-btn');
+      const loadingBox = document.getElementById('list-loading');
+      const emptyBox = document.getElementById('list-empty');
+      const filterEmptyBox = document.getElementById('list-filter-empty');
+      const grid = document.getElementById('monitor-grid');
+
+      let activeFilter = 'all';
+      let monitorsData = [];
+      let hasLoadedOnce = false;
+
+      const activeBtnClass = 'filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change';
+      const inactiveBtnClass = 'filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change';
+
+      function updateFilterButtons() {
+        filterBtns.forEach(function (btn) {
+          const active = btn.getAttribute('data-filter') === activeFilter;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active ? activeBtnClass : inactiveBtnClass;
+          const badge = btn.querySelector('[id^="count-"]');
+          if (badge) {
+            badge.className = active
+              ? 'font-label text-label-sm tabular-nums opacity-85'
+              : 'font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          }
+        });
+      }
+
+      function renderCounts(list) {
+        let up = 0;
+        let down = 0;
+        let pending = 0;
+        list.forEach(function (m) {
+          const s = PW.monitorStatus(m.latest_check);
+          if (s === 'up') up++;
+          else if (s === 'down') down++;
+          else pending++;
+        });
+
+        countAll.textContent = String(list.length);
+        countUp.textContent = String(up);
+        countDown.textContent = String(down);
+        countPending.textContent = String(pending);
+
+        if (list.length === 0) {
+          headerSummary.setAttribute('hidden', '');
+          return;
+        }
+        const parts = [up + ' UP', down + ' DOWN'];
+        if (pending > 0) parts.push(pending + ' PENDING');
+        headerSummaryText.textContent = parts.join(' · ');
+        if (down > 0) {
+          headerSummaryDot.className = 'w-2 h-2 rounded-full bg-light-down dark:bg-dark-down';
+        } else if (up > 0) {
+          headerSummaryDot.className = 'w-2 h-2 rounded-full bg-light-up dark:bg-dark-up';
+        } else {
+          headerSummaryDot.className = 'w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline';
+        }
+        headerSummary.removeAttribute('hidden');
+      }
+
+      function buildCard(m) {
+        const status = PW.monitorStatus(m.latest_check);
+        const resp = PW.formatCardResponse(m.latest_check);
+        const lastChecked = m.latest_check ? PW.formatRelativeTime(m.latest_check.checked_at) : 'Never';
+        const respClass = resp.isError
+          ? 'font-mono text-mono-md tabular-nums text-light-down dark:text-dark-down'
+          : 'font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface';
+
+        return PW.el('a', {
+          href: 'detail.html?id=' + encodeURIComponent(m.id),
+          'data-status': status,
+          'data-component-id': 'card-interactive',
+          'data-component-type': 'card',
+          'data-component-variant': 'interactive',
+          className: 'monitor-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change',
+        }, [
+          PW.el('header', { className: 'flex items-start justify-between gap-gutter-md mb-gutter-lg' }, [
+            PW.el('div', { className: 'min-w-0 flex flex-col gap-gutter-xs' }, [
+              PW.el('h2', { className: 'font-title text-title-sm text-light-on-surface dark:text-dark-on-surface', textContent: m.name }),
+              PW.el('p', { className: 'font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate', textContent: m.url }),
+            ]),
+            PW.createStatusBadge(status),
+          ]),
+          PW.el('div', { className: 'grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant' }, [
+            PW.el('div', { className: 'flex flex-col gap-gutter-xs' }, [
+              PW.el('span', { className: 'font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant', textContent: 'Response' }),
+              PW.el('span', { className: respClass, textContent: resp.text }),
+            ]),
+            PW.el('div', { className: 'flex flex-col gap-gutter-xs' }, [
+              PW.el('span', { className: 'font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant', textContent: 'Last checked' }),
+              PW.el('span', { className: 'font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface', textContent: lastChecked }),
+            ]),
+            PW.el('div', { className: 'flex flex-col gap-gutter-xs text-right' }, [
+              PW.el('span', { className: 'font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant', textContent: 'Interval' }),
+              PW.el('span', { className: 'font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant', textContent: PW.formatInterval(m.interval_seconds) }),
+            ]),
+          ]),
+        ]);
+      }
+
+      function renderGrid() {
+        PW.clear(grid);
+        if (monitorsData.length === 0) {
+          grid.setAttribute('hidden', '');
+          filterEmptyBox.setAttribute('hidden', '');
+          emptyBox.removeAttribute('hidden');
+          return;
+        }
+        emptyBox.setAttribute('hidden', '');
+
+        const filtered = monitorsData.filter(function (m) {
+          return activeFilter === 'all' || PW.monitorStatus(m.latest_check) === activeFilter;
+        });
+
+        if (filtered.length === 0) {
+          grid.setAttribute('hidden', '');
+          filterEmptyBox.removeAttribute('hidden');
+          return;
+        }
+
+        filterEmptyBox.setAttribute('hidden', '');
+        filtered.forEach(function (m) {
+          grid.appendChild(buildCard(m));
+        });
+        grid.removeAttribute('hidden');
+      }
+
+      async function loadMonitors() {
+        try {
+          const data = await PW.apiRequest('/monitors');
+          monitorsData = Array.isArray(data) ? data : [];
+          hasLoadedOnce = true;
+          errorBox.setAttribute('hidden', '');
+          loadingBox.setAttribute('hidden', '');
+          renderCounts(monitorsData);
+          renderGrid();
+        } catch (err) {
+          loadingBox.setAttribute('hidden', '');
+          errorText.textContent = err.message || 'Failed to load monitors.';
+          errorBox.removeAttribute('hidden');
+          if (!hasLoadedOnce) {
+            grid.setAttribute('hidden', '');
+            emptyBox.setAttribute('hidden', '');
+            filterEmptyBox.setAttribute('hidden', '');
+          }
+        }
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          updateFilterButtons();
+          if (hasLoadedOnce) renderGrid();
+        });
+      });
+
+      retryBtn.addEventListener('click', function () {
+        loadMonitors();
+      });
+
+      updateFilterButtons();
+      loadMonitors();
+      setInterval(loadMonitors, 15000);
+    })();
+  </script>
+</body>
+</html>

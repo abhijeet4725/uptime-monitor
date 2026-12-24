@@ -25,6 +25,7 @@ WORKDIR /
 
 COPY --from=builder /out/server /server
 COPY migrations /migrations
+COPY web /web
 
 USER app
 

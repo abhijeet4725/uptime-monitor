@@ -55,6 +55,7 @@ func (h *Handler) Routes() http.Handler {
 	mux.HandleFunc("GET /monitors/{id}", h.handleGetMonitor)
 	mux.HandleFunc("GET /monitors/{id}/checks", h.handleListChecks)
 	mux.HandleFunc("DELETE /monitors/{id}", h.handleDeleteMonitor)
+	mux.Handle("GET /ui/", http.StripPrefix("/ui/", http.FileServer(http.Dir("web"))))
 	mux.HandleFunc("/", h.handleNotFound)
 
 	return RecoverMiddleware(h.logger, LoggingMiddleware(h.logger, mux))

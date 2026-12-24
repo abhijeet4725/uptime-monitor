@@ -4,7 +4,7 @@ A stateless Go backend service that checks HTTP/HTTPS endpoints on a schedule, s
 
 > **Security notice:** There is **no authentication or authorization yet**. Do not expose this API directly to the public internet without putting it behind an authenticated proxy/gateway or adding auth middleware first.
 
-There is no web UI and no alerting yet—only the REST API and background checker.
+There is no alerting yet—just the REST API, background checker, and static web UI served at `/ui/`.
 
 ## Overview
 
@@ -76,7 +76,7 @@ Requires Go (`go.mod` targets Go `1.27`) and Docker with Compose.
    go run ./cmd/server
    ```
 
-   With `.env.example` defaults, this applies migrations, connects to Postgres, starts the background worker, and listens on `http://localhost:8080`.
+   With `.env.example` defaults, this applies migrations, connects to Postgres, starts the background worker, and listens on `http://localhost:8080`. Open `http://localhost:8080/ui/` for the web dashboard.
 
 ## API Reference
 
@@ -330,6 +330,8 @@ What the tests cover:
 ├── internal/repository/   # Repository interfaces, pgxpool SQL queries, migration runner
 ├── internal/service/      # Business rules, uptime calculation, SSRF-safe checker, cleanup
 ├── migrations/            # SQL up/down migrations for monitors and checks tables
+├── web/                   # Static HTML/JS dashboard served at /ui/
+├── Dockerfile             # Multi-stage container build
 ├── docker-compose.yml     # Local PostgreSQL 17 service with healthcheck
 └── .env.example           # Sample environment variables for local development
 ```

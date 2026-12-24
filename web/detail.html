@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor Detail — PulseWatch</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+  <script>
+    try {
+      if (localStorage.getItem('pw-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased transition-colors duration-state-change ease-state-change">
+  <div class="min-h-screen flex flex-col">
+    <!-- App Header -->
+    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <a href="index.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+            </span>
+            <span class="font-headline text-headline-md" data-design-text-token="headline-md">PulseWatch</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <button
+            id="theme-toggle"
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Toggle color theme"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
+          >
+            <span id="theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- COMPONENT: button-with-icon -->
+          <a
+            href="add.html"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Add monitor</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Detail Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl sm:py-section flex flex-col gap-gutter-xl">
+      <nav aria-label="Breadcrumb">
+        <a href="index.html" class="inline-flex items-center gap-gutter-xs font-body text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to monitors</span>
+        </a>
+      </nav>
+
+      <!-- Loading State -->
+      <div id="detail-loading" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center">
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Loading monitor…</p>
+      </div>
+
+      <!-- Error State -->
+      <div id="detail-error" hidden role="alert" class="rounded-lg border border-light-down dark:border-dark-down bg-light-down-container dark:bg-dark-down-container text-light-on-down-container dark:text-dark-on-down-container px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">error</span>
+          <span id="detail-error-text" class="font-body text-body-md"></span>
+        </div>
+        <a href="index.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          Back to monitors
+        </a>
+      </div>
+
+      <!-- Detail Body -->
+      <div id="detail-content" hidden class="flex flex-col gap-gutter-xl">
+        <!-- Entity Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <h1 id="monitor-name" class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg"></h1>
+              <span id="monitor-badge-slot"></span>
+            </div>
+            <p id="monitor-meta" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-md"></p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <button
+              id="delete-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded-md border border-light-down dark:border-dark-down text-light-down dark:text-dark-down hover:bg-light-down-container dark:hover:bg-dark-down-container font-body text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-down dark:focus-visible:ring-dark-down transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">delete</span>
+              <span>Delete</span>
+            </button>
+
+            <div id="delete-confirm" hidden class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Delete this monitor?</span>
+              <button
+                id="delete-cancel-btn"
+                type="button"
+                class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change"
+              >
+                Cancel
+              </button>
+              <button
+                id="delete-confirm-btn"
+                type="button"
+                class="inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-down dark:bg-dark-down text-light-on-down dark:text-dark-on-down hover:opacity-90 disabled:opacity-60 font-body text-label-lg transition-opacity duration-state-change ease-state-change"
+              >
+                Confirm delete
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <div id="delete-error" hidden role="alert" class="rounded-md px-gutter-md py-gutter-sm bg-light-down-container dark:bg-dark-down-container text-light-on-down-container dark:text-dark-on-down-container flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">error</span>
+          <span id="delete-error-text" class="font-body text-body-md"></span>
+        </div>
+
+        <!-- KPI Summary Strip -->
+        <section aria-label="Monitor metrics" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-elevated -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm"
+          >
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Current response</span>
+            <p id="kpi-response" class="font-metric text-metric-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="metric-lg">—</p>
+          </article>
+
+          <!-- COMPONENT: card-elevated -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="h-full rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-sm"
+          >
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">24h uptime</span>
+            <p id="kpi-uptime" class="font-metric text-metric-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="metric-lg">—</p>
+          </article>
+        </section>
+
+        <!-- Response-Time Chart Card -->
+        <!-- COMPONENT: card-elevated -->
+        <section
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          aria-label="Response time chart"
+          class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm flex flex-col gap-gutter-lg"
+        >
+          <header class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Response time</h2>
+            <p id="chart-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-balance" data-design-text-token="body-md">No checks recorded yet.</p>
+          </header>
+
+          <div id="chart-empty" class="py-gutter-xl text-center">
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Response times will appear here after the first check runs.</p>
+          </div>
+
+          <div id="chart-container" hidden class="w-full overflow-hidden"></div>
+        </section>
+
+        <!-- Recent Checks Table -->
+        <section aria-label="Recent checks" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Recent checks</h2>
+            <span id="checks-count" class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">0 checks</span>
+          </div>
+
+          <div id="checks-empty" hidden class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center">
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No checks have run for this monitor yet.</p>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div
+            id="checks-table-wrap"
+            hidden
+            data-component-id="table-standard"
+            data-component-type="table"
+            data-component-variant="standard"
+            class="w-full overflow-x-auto rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant shadow-sm"
+          >
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Timestamp</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Status</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">HTTP</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant text-right">
+                    <span data-design-text-token="label-sm">Response</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <span data-design-text-token="label-sm">Error</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="checks-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const PW = window.PulseWatch;
+      PW.initThemeToggle();
+
+      const loadingBox = document.getElementById('detail-loading');
+      const errorBox = document.getElementById('detail-error');
+      const errorText = document.getElementById('detail-error-text');
+      const contentBox = document.getElementById('detail-content');
+
+      const nameEl = document.getElementById('monitor-name');
+      const badgeSlot = document.getElementById('monitor-badge-slot');
+      const metaEl = document.getElementById('monitor-meta');
+      const kpiResponse = document.getElementById('kpi-response');
+      const kpiUptime = document.getElementById('kpi-uptime');
+
+      const chartSubtitle = document.getElementById('chart-subtitle');
+      const chartEmpty = document.getElementById('chart-empty');
+      const chartContainer = document.getElementById('chart-container');
+
+      const checksCount = document.getElementById('checks-count');
+      const checksEmpty = document.getElementById('checks-empty');
+      const checksTableWrap = document.getElementById('checks-table-wrap');
+      const checksTbody = document.getElementById('checks-tbody');
+
+      const deleteBtn = document.getElementById('delete-btn');
+      const deleteConfirm = document.getElementById('delete-confirm');
+      const deleteCancelBtn = document.getElementById('delete-cancel-btn');
+      const deleteConfirmBtn = document.getElementById('delete-confirm-btn');
+      const deleteError = document.getElementById('delete-error');
+      const deleteErrorText = document.getElementById('delete-error-text');
+
+      function showFatalError(msg) {
+        loadingBox.setAttribute('hidden', '');
+        contentBox.setAttribute('hidden', '');
+        errorText.textContent = msg;
+        errorBox.removeAttribute('hidden');
+      }
+
+      function shortTime(iso) {
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return '';
+        return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
+      }
+
+      function niceMax(value) {
+        if (value <= 0) return 100;
+        const step = value <= 100 ? 25 : value <= 500 ? 100 : value <= 2000 ? 500 : 1000;
+        return Math.ceil((value * 1.15) / step) * step;
+      }
+
+      function renderChart(checks) {
+        PW.clear(chartContainer);
+        if (!checks || checks.length === 0) {
+          chartSubtitle.textContent = 'No checks recorded yet.';
+          chartContainer.setAttribute('hidden', '');
+          chartEmpty.removeAttribute('hidden');
+          return;
+        }
+
+        // API returns newest first; reverse for chronological left-to-right plot.
+        const series = checks.slice().reverse();
+        let sum = 0;
+        let peak = 0;
+        let peakIdx = 0;
+        series.forEach(function (c, i) {
+          const ms = Number(c.response_time_ms) || 0;
+          sum += ms;
+          if (ms >= peak) {
+            peak = ms;
+            peakIdx = i;
+          }
+        });
+        const avg = Math.round(sum / series.length);
+        chartSubtitle.textContent = 'Average ' + avg + ' ms · Peak ' + peak + ' ms across last ' + series.length + (series.length === 1 ? ' check' : ' checks');
+
+        const yMax = niceMax(peak);
+        const left = 56;
+        const right = 788;
+        const top = 24;
+        const bottom = 190;
+        const plotW = right - left;
+        const plotH = bottom - top;
+
+        const svg = PW.svgEl('svg', {
+          viewBox: '0 0 800 220',
+          class: 'w-full h-52 text-light-primary dark:text-dark-primary',
+          role: 'img',
+          'aria-label': 'Response time chart from ' + series.length + ' checks',
+        });
+
+        const defs = PW.svgEl('defs');
+        const grad = PW.svgEl('linearGradient', {
+          id: 'pulseAreaGradient',
+          x1: '0',
+          y1: '0',
+          x2: '0',
+          y2: '1',
+        });
+        grad.appendChild(PW.svgEl('stop', { offset: '0%', 'stop-color': 'currentColor', 'stop-opacity': '0.16' }));
+        grad.appendChild(PW.svgEl('stop', { offset: '100%', 'stop-color': 'currentColor', 'stop-opacity': '0.0' }));
+        defs.appendChild(grad);
+        svg.appendChild(defs);
+
+        const ticks = [0, 1, 2, 3];
+        ticks.forEach(function (i) {
+          const frac = i / 3;
+          const y = top + plotH * frac;
+          const val = Math.round(yMax * (1 - frac));
+          const lineAttrs = {
+            x1: left,
+            y1: y.toFixed(1),
+            x2: right,
+            y2: y.toFixed(1),
+            class: 'stroke-light-outline-variant dark:stroke-dark-outline-variant',
+            'stroke-width': '1',
+          };
+          if (i < 3) lineAttrs['stroke-dasharray'] = '3 3';
+          svg.appendChild(PW.svgEl('line', lineAttrs));
+
+          const label = PW.svgEl('text', {
+            x: left - 8,
+            y: (y + 4).toFixed(1),
+            'text-anchor': 'end',
+            class: 'fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-label-sm',
+          });
+          label.textContent = val + 'ms';
+          svg.appendChild(label);
+        });
+
+        const points = series.map(function (c, i) {
+          const ms = Number(c.response_time_ms) || 0;
+          const x = series.length === 1 ? left + plotW / 2 : left + (i / (series.length - 1)) * plotW;
+          const y = bottom - (ms / yMax) * plotH;
+          return { x: x, y: y };
+        });
+
+        if (points.length >= 2) {
+          const lineD = points.map(function (p, i) {
+            return (i === 0 ? 'M ' : ' L ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1);
+          }).join('');
+          const areaD = lineD + ' L ' + right + ' ' + bottom + ' L ' + left + ' ' + bottom + ' Z';
+
+          svg.appendChild(PW.svgEl('path', { d: areaD, fill: 'url(#pulseAreaGradient)' }));
+          svg.appendChild(PW.svgEl('path', {
+            d: lineD,
+            fill: 'none',
+            stroke: 'currentColor',
+            'stroke-width': '2.5',
+            'stroke-linecap': 'round',
+            'stroke-linejoin': 'round',
+          }));
+        }
+
+        const peakPt = points[peakIdx];
+        const lastPt = points[points.length - 1];
+        svg.appendChild(PW.svgEl('circle', { cx: peakPt.x.toFixed(1), cy: peakPt.y.toFixed(1), r: '4', fill: 'currentColor' }));
+        if (lastPt !== peakPt) {
+          svg.appendChild(PW.svgEl('circle', { cx: lastPt.x.toFixed(1), cy: lastPt.y.toFixed(1), r: '4.5', fill: 'currentColor' }));
+        }
+
+        const firstLabel = PW.svgEl('text', {
+          x: left,
+          y: '212',
+          'text-anchor': 'start',
+          class: 'fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-label-sm',
+        });
+        firstLabel.textContent = shortTime(series[0].checked_at);
+        svg.appendChild(firstLabel);
+
+        if (series.length >= 3) {
+          const midIdx = Math.floor(series.length / 2);
+          const midLabel = PW.svgEl('text', {
+            x: points[midIdx].x.toFixed(1),
+            y: '212',
+            'text-anchor': 'middle',
+            class: 'fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-label-sm',
+          });
+          midLabel.textContent = shortTime(series[midIdx].checked_at);
+          svg.appendChild(midLabel);
+        }
+
+        const lastLabel = PW.svgEl('text', {
+          x: right,
+          y: '212',
+          'text-anchor': 'end',
+          class: 'fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-label-sm',
+        });
+        lastLabel.textContent = 'Latest';
+        svg.appendChild(lastLabel);
+
+        chartEmpty.setAttribute('hidden', '');
+        chartContainer.appendChild(svg);
+        chartContainer.removeAttribute('hidden');
+      }
+
+      function renderTable(checks) {
+        PW.clear(checksTbody);
+        const count = checks ? checks.length : 0;
+        checksCount.textContent = 'Latest ' + count + (count === 1 ? ' check' : ' checks');
+
+        if (count === 0) {
+          checksTableWrap.setAttribute('hidden', '');
+          checksEmpty.removeAttribute('hidden');
+          return;
+        }
+
+        checksEmpty.setAttribute('hidden', '');
+        checks.forEach(function (c) {
+          const httpText = (c.status_code !== undefined && c.status_code !== null) ? String(c.status_code) : '—';
+          const httpClass = c.is_up
+            ? 'px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap'
+            : 'px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-light-down dark:text-dark-down whitespace-nowrap';
+          const errText = c.error ? c.error : '—';
+          const errClass = c.error
+            ? 'px-gutter-lg py-gutter-md font-mono text-mono-md text-light-down dark:text-dark-down'
+            : 'px-gutter-lg py-gutter-md font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant';
+
+          const row = PW.el('tr', null, [
+            PW.el('td', { className: 'px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface whitespace-nowrap', textContent: PW.formatTimestamp(c.checked_at) }),
+            PW.el('td', { className: 'px-gutter-lg py-gutter-md' }, [
+              PW.createStatusBadge(c.is_up ? 'up' : 'down'),
+            ]),
+            PW.el('td', { className: httpClass, textContent: httpText }),
+            PW.el('td', { className: 'px-gutter-lg py-gutter-md font-mono text-mono-md tabular-nums text-right text-light-on-surface dark:text-dark-on-surface whitespace-nowrap', textContent: c.response_time_ms + ' ms' }),
+            PW.el('td', { className: errClass, textContent: errText }),
+          ]);
+          checksTbody.appendChild(row);
+        });
+        checksTableWrap.removeAttribute('hidden');
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const rawId = params.get('id');
+      if (!rawId || !/^\d+$/.test(rawId) || Number(rawId) <= 0) {
+        showFatalError('Invalid or missing monitor ID.');
+        return;
+      }
+      const monitorId = rawId;
+
+      async function loadDetail() {
+        try {
+          const results = await Promise.all([
+            PW.apiRequest('/monitors/' + encodeURIComponent(monitorId)),
+            PW.apiRequest('/monitors/' + encodeURIComponent(monitorId) + '/checks?limit=50'),
+          ]);
+          const monitor = results[0];
+          const checks = Array.isArray(results[1]) ? results[1] : [];
+          const latest = checks.length > 0 ? checks[0] : null;
+
+          document.title = monitor.name + ' — PulseWatch';
+          nameEl.textContent = monitor.name;
+          PW.clear(badgeSlot);
+          badgeSlot.appendChild(PW.createStatusBadge(PW.monitorStatus(latest)));
+          metaEl.textContent = monitor.url + ' · Checked every ' + PW.formatInterval(monitor.interval_seconds);
+
+          if (latest) {
+            kpiResponse.textContent = latest.response_time_ms + ' ms';
+          } else {
+            kpiResponse.textContent = '—';
+          }
+          kpiUptime.textContent = PW.formatUptime(monitor.uptime_24h);
+
+          renderChart(checks);
+          renderTable(checks);
+
+          loadingBox.setAttribute('hidden', '');
+          errorBox.setAttribute('hidden', '');
+          contentBox.removeAttribute('hidden');
+        } catch (err) {
+          showFatalError(err.message || 'Failed to load monitor details.');
+        }
+      }
+
+      deleteBtn.addEventListener('click', function () {
+        deleteError.setAttribute('hidden', '');
+        deleteBtn.setAttribute('hidden', '');
+        deleteConfirm.removeAttribute('hidden');
+      });
+
+      deleteCancelBtn.addEventListener('click', function () {
+        deleteConfirm.setAttribute('hidden', '');
+        deleteBtn.removeAttribute('hidden');
+      });
+
+      deleteConfirmBtn.addEventListener('click', async function () {
+        deleteError.setAttribute('hidden', '');
+        deleteConfirmBtn.disabled = true;
+        deleteConfirmBtn.textContent = 'Deleting…';
+        try {
+          await PW.apiRequest('/monitors/' + encodeURIComponent(monitorId), { method: 'DELETE' });
+          window.location.href = 'index.html';
+        } catch (err) {
+          deleteErrorText.textContent = err.message || 'Failed to delete monitor.';
+          deleteError.removeAttribute('hidden');
+          deleteConfirmBtn.disabled = false;
+          deleteConfirmBtn.textContent = 'Confirm delete';
+        }
+      });
+
+      loadDetail();
+    })();
+  </script>
+</body>
+</html>
