@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uptime Monitor — Monitor Details</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-md sm:px-lg py-md flex items-center justify-between gap-md">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-sm text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-accent text-headline-lg" aria-hidden="true">dns</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md">Uptime Monitor</span>
+        </a>
+        <a
+          href="../dashboard/Dashboard.html"
+          class="inline-flex items-center gap-xs px-md py-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Back to dashboard</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-md sm:px-lg py-lg sm:py-xl flex flex-col gap-lg">
+      <!-- Monitor title, URL, status, and Delete action -->
+      <section class="flex flex-col sm:flex-row sm:items-start justify-between gap-md">
+        <div class="flex flex-col gap-xs min-w-0">
+          <div class="flex flex-wrap items-center gap-sm">
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile sm:text-display-lg text-on-surface">Webhooks Ingest</h1>
+            <span data-component-id="badge-down" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-down-container text-on-down-container">
+              <span class="w-2 h-2 rounded-full bg-down" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Down</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-sm">
+            <p id="monitor-url" data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant break-all">https://webhooks.acme-pay.dev/events</p>
+            <button
+              id="copy-url-btn"
+              type="button"
+              aria-label="Copy monitor URL"
+              class="inline-flex items-center gap-xs px-sm py-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change"
+            >
+              <span id="copy-url-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+              <span id="copy-url-label" data-design-text-token="label-sm" class="font-label text-label-sm">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <button
+            id="delete-trigger"
+            data-component-id="button-destructive"
+            data-component-type="button"
+            data-component-variant="destructive"
+            type="button"
+            class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-down-container text-on-down-container border border-down/30 hover:bg-down hover:text-on-down focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-down transition-colors duration-state-change ease-state-change"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Delete monitor</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Inline delete confirmation step (shown when Delete monitor is clicked) -->
+      <section
+        id="delete-confirmation"
+        hidden
+        role="alertdialog"
+        aria-labelledby="delete-confirm-title"
+        class="bg-down-container/40 border border-down/50 rounded-md p-md flex flex-col sm:flex-row sm:items-center justify-between gap-md"
+      >
+        <div class="flex flex-col gap-xs">
+          <h2 id="delete-confirm-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Delete Webhooks Ingest?</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">This permanently removes the monitor and its check history. This action cannot be undone.</p>
+        </div>
+        <div class="flex items-center gap-sm shrink-0">
+          <button
+            id="cancel-delete"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="inline-flex items-center justify-center px-md py-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest"
+          >
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <a
+            href="../dashboard/Dashboard.html"
+            data-component-id="button-destructive"
+            data-component-type="button"
+            data-component-variant="destructive"
+            class="inline-flex items-center justify-center px-md py-sm rounded bg-down text-on-down hover:opacity-90"
+          >
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm delete</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 24-hour uptime, total checks, successful checks -->
+      <section aria-label="24-hour summary" class="grid grid-cols-1 sm:grid-cols-3 gap-md items-stretch">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+          <header>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">24-hour uptime</span>
+          </header>
+          <div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">98.47%</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+          <header>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total checks</span>
+          </header>
+          <div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">1,440</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+          <header>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Successful checks</span>
+          </header>
+          <div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-up-container tabular-nums">1,418</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Uptime bar of the last 50 checks -->
+      <section aria-label="Last 50 checks" class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+        <div class="flex flex-wrap items-center justify-between gap-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Last 50 checks</h2>
+          <div class="flex items-center gap-md">
+            <span class="inline-flex items-center gap-xs">
+              <span class="w-2.5 h-2.5 rounded-sm bg-up" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Up</span>
+            </span>
+            <span class="inline-flex items-center gap-xs">
+              <span class="w-2.5 h-2.5 rounded-sm bg-down" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Down</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex items-stretch gap-0.5 h-7" role="img" aria-label="Uptime bar showing 47 up checks in green and 3 down checks in red across the last 50 checks">
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-down" title="Down"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-up" title="Up"></span>
+          <span class="flex-1 rounded-sm bg-down" title="Down"></span>
+          <span class="flex-1 rounded-sm bg-down" title="Down"></span>
+        </div>
+
+        <div class="flex items-center justify-between gap-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">50 checks ago</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Latest</span>
+        </div>
+      </section>
+
+      <!-- Response time chart + min / average / max -->
+      <section aria-label="Response time chart and statistics" class="grid grid-cols-1 lg:grid-cols-12 gap-md items-stretch">
+        <div class="lg:col-span-9 bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Response time (recent checks)</h2>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Last 12 checks · ms</span>
+          </div>
+
+          <div class="w-full">
+            <svg viewBox="0 0 800 220" class="w-full h-auto sm:h-52" role="img" aria-label="Response time line chart showing recent checks between 92 ms and 1,420 ms">
+              <!-- Horizontal grid lines -->
+              <line x1="56" y1="20" x2="784" y2="20" stroke="#2A333F" stroke-width="1" />
+              <line x1="56" y1="75" x2="784" y2="75" stroke="#2A333F" stroke-width="1" />
+              <line x1="56" y1="130" x2="784" y2="130" stroke="#2A333F" stroke-width="1" />
+              <line x1="56" y1="185" x2="784" y2="185" stroke="#2A333F" stroke-width="1" />
+
+              <!-- Y-axis labels -->
+              <text x="48" y="24" text-anchor="end" fill="#9AA7B4" font-family="Source Code Pro, monospace" font-size="11">1500</text>
+              <text x="48" y="79" text-anchor="end" fill="#9AA7B4" font-family="Source Code Pro, monospace" font-size="11">1000</text>
+              <text x="48" y="134" text-anchor="end" fill="#9AA7B4" font-family="Source Code Pro, monospace" font-size="11">500</text>
+              <text x="48" y="189" text-anchor="end" fill="#9AA7B4" font-family="Source Code Pro, monospace" font-size="11">0</text>
+
+              <!-- Subtle area fill -->
+              <polygon
+                points="70,174 134,173 198,171 262,174 326,172 390,173 454,170 518,174 582,172 646,168 710,38 774,29 774,185 70,185"
+                fill="#4C9AFF"
+                fill-opacity="0.10"
+              />
+
+              <!-- Blue accent line -->
+              <polyline
+                fill="none"
+                stroke="#4C9AFF"
+                stroke-width="2"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                points="70,174 134,173 198,171 262,174 326,172 390,173 454,170 518,174 582,172 646,168 710,38 774,29"
+              />
+
+              <!-- Data points -->
+              <circle cx="70" cy="174" r="3.5" fill="#4C9AFF" />
+              <circle cx="134" cy="173" r="3.5" fill="#4C9AFF" />
+              <circle cx="198" cy="171" r="3.5" fill="#4C9AFF" />
+              <circle cx="262" cy="174" r="3.5" fill="#4C9AFF" />
+              <circle cx="326" cy="172" r="3.5" fill="#4C9AFF" />
+              <circle cx="390" cy="173" r="3.5" fill="#4C9AFF" />
+              <circle cx="454" cy="170" r="3.5" fill="#4C9AFF" />
+              <circle cx="518" cy="174" r="3.5" fill="#4C9AFF" />
+              <circle cx="582" cy="172" r="3.5" fill="#4C9AFF" />
+              <circle cx="646" cy="168" r="3.5" fill="#4C9AFF" />
+              <circle cx="710" cy="38" r="4" fill="#F85149" />
+              <circle cx="774" cy="29" r="4" fill="#F85149" />
+
+              <!-- X-axis labels -->
+              <text x="70" y="206" text-anchor="middle" fill="#9AA7B4" font-family="Source Code Pro, monospace" font-size="11">14:21</text>
+              <text x="262" y="206" text-anchor="middle" fill="#9AA7B4" font-family="Source Code Pro, monospace" font-size="11">14:24</text>
+              <text x="454" y="206" text-anchor="middle" fill="#9AA7B4" font-family="Source Code Pro, monospace" font-size="11">14:27</text>
+              <text x="646" y="206" text-anchor="middle" fill="#9AA7B4" font-family="Source Code Pro, monospace" font-size="11">14:30</text>
+              <text x="774" y="206" text-anchor="end" fill="#9AA7B4" font-family="Source Code Pro, monospace" font-size="11">14:32</text>
+            </svg>
+          </div>
+        </div>
+
+        <aside aria-label="Response time summary" class="lg:col-span-3 bg-surface-container border border-outline-variant rounded-md p-lg flex flex-wrap justify-between gap-md lg:grid lg:grid-cols-1 lg:content-between">
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Min</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-headline-md sm:text-mono-lg text-on-surface tabular-nums whitespace-nowrap">92 ms</span>
+          </div>
+          <div class="flex flex-col gap-xs lg:border-t lg:border-outline-variant lg:pt-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Average</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-headline-md sm:text-mono-lg text-on-surface tabular-nums whitespace-nowrap">318 ms</span>
+          </div>
+          <div class="flex flex-col gap-xs lg:border-t lg:border-outline-variant lg:pt-md">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Max</span>
+            <span data-design-text-token="mono-lg" class="font-mono text-headline-md sm:text-mono-lg text-on-surface tabular-nums whitespace-nowrap">1,420 ms</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Recent incidents -->
+      <section aria-label="Recent incidents" class="flex flex-col gap-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recent incidents</h2>
+        <div class="bg-surface-container border border-outline-variant rounded-md divide-y divide-outline-variant">
+          <div class="p-md grid grid-cols-1 sm:grid-cols-12 gap-sm sm:gap-md sm:items-center">
+            <div class="sm:col-span-4 flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="sm:hidden font-label text-label-sm text-on-surface-variant">Start time</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">2026-12-30 14:31:10 UTC</span>
+            </div>
+            <div class="sm:col-span-3 flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="sm:hidden font-label text-label-sm text-on-surface-variant">Duration</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-down-container tabular-nums">Ongoing (2m 00s)</span>
+            </div>
+            <div class="sm:col-span-5 flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="sm:hidden font-label text-label-sm text-on-surface-variant">Error</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-down-container">502 Bad Gateway: upstream connection refused</span>
+            </div>
+          </div>
+
+          <div class="p-md grid grid-cols-1 sm:grid-cols-12 gap-sm sm:gap-md sm:items-center">
+            <div class="sm:col-span-4 flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="sm:hidden font-label text-label-sm text-on-surface-variant">Start time</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">2026-12-30 09:14:00 UTC</span>
+            </div>
+            <div class="sm:col-span-3 flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="sm:hidden font-label text-label-sm text-on-surface-variant">Duration</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">4m 12s</span>
+            </div>
+            <div class="sm:col-span-5 flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="sm:hidden font-label text-label-sm text-on-surface-variant">Error</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">504 Gateway Timeout: upstream read timed out</span>
+            </div>
+          </div>
+
+          <div class="p-md grid grid-cols-1 sm:grid-cols-12 gap-sm sm:gap-md sm:items-center">
+            <div class="sm:col-span-4 flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="sm:hidden font-label text-label-sm text-on-surface-variant">Start time</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">2026-12-29 22:05:30 UTC</span>
+            </div>
+            <div class="sm:col-span-3 flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="sm:hidden font-label text-label-sm text-on-surface-variant">Duration</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1m 30s</span>
+            </div>
+            <div class="sm:col-span-5 flex flex-col gap-xs">
+              <span data-design-text-token="label-sm" class="sm:hidden font-label text-label-sm text-on-surface-variant">Error</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">503 Service Unavailable</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Table of recent checks -->
+      <section aria-label="Recent checks" class="flex flex-col gap-sm">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recent checks</h2>
+        <div
+          data-component-id="table-standard"
+          data-component-type="table"
+          data-component-variant="standard"
+          class="bg-surface-container border border-outline-variant rounded-md overflow-x-auto"
+        >
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-outline-variant bg-surface-container-low">
+                <th scope="col" class="px-md py-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Time</span>
+                </th>
+                <th scope="col" class="px-md py-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Status</span>
+                </th>
+                <th scope="col" class="px-md py-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Status code</span>
+                </th>
+                <th scope="col" class="px-md py-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Response time</span>
+                </th>
+                <th scope="col" class="px-md py-sm">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Error</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">14:32:10 UTC</span></td>
+                <td class="px-md py-sm">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-down-container text-on-down-container">
+                    <span class="w-2 h-2 rounded-full bg-down" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Down</span>
+                  </span>
+                </td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-down-container tabular-nums">502</span></td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">1,420 ms</span></td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-down-container">Bad Gateway: upstream connection refused</span></td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">14:31:10 UTC</span></td>
+                <td class="px-md py-sm">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-down-container text-on-down-container">
+                    <span class="w-2 h-2 rounded-full bg-down" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Down</span>
+                  </span>
+                </td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-down-container tabular-nums">502</span></td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">1,340 ms</span></td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-down-container">Bad Gateway: upstream connection refused</span></td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">14:30:10 UTC</span></td>
+                <td class="px-md py-sm">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-up-container text-on-up-container">
+                    <span class="w-2 h-2 rounded-full bg-up" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Up</span>
+                  </span>
+                </td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">200</span></td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">154 ms</span></td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">—</span></td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">14:29:10 UTC</span></td>
+                <td class="px-md py-sm">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-up-container text-on-up-container">
+                    <span class="w-2 h-2 rounded-full bg-up" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Up</span>
+                  </span>
+                </td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">200</span></td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">118 ms</span></td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">—</span></td>
+              </tr>
+              <tr>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">14:28:10 UTC</span></td>
+                <td class="px-md py-sm">
+                  <span class="inline-flex items-center gap-xs px-sm py-xs rounded bg-up-container text-on-up-container">
+                    <span class="w-2 h-2 rounded-full bg-up" aria-hidden="true"></span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Up</span>
+                  </span>
+                </td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">200</span></td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">96 ms</span></td>
+                <td class="px-md py-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">—</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var trigger = document.getElementById('delete-trigger');
+      var panel = document.getElementById('delete-confirmation');
+      var cancel = document.getElementById('cancel-delete');
+      if (trigger && panel && cancel) {
+        trigger.addEventListener('click', function () {
+          panel.removeAttribute('hidden');
+          trigger.setAttribute('disabled', 'true');
+        });
+        cancel.addEventListener('click', function () {
+          panel.setAttribute('hidden', '');
+          trigger.removeAttribute('disabled');
+        });
+      }
+
+      var copyBtn = document.getElementById('copy-url-btn');
+      var copyIcon = document.getElementById('copy-url-icon');
+      var copyLabel = document.getElementById('copy-url-label');
+      var urlEl = document.getElementById('monitor-url');
+      if (copyBtn && copyIcon && copyLabel && urlEl) {
+        var resetTimer;
+        copyBtn.addEventListener('click', function () {
+          var text = urlEl.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          copyIcon.textContent = 'check';
+          copyLabel.textContent = 'Copied';
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            copyIcon.textContent = 'content_copy';
+            copyLabel.textContent = 'Copy';
+          }, 2000);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

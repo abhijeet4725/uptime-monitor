@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uptime Monitor — Add Monitor Dialog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen relative flex flex-col">
+    <!-- Background Dashboard (dimmed) -->
+    <div aria-hidden="true" class="flex-1 flex flex-col opacity-35 pointer-events-none select-none">
+      <header class="border-b border-outline-variant bg-surface">
+        <div class="max-w-6xl mx-auto px-md sm:px-lg py-md flex items-center justify-between gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-accent text-headline-lg">dns</span>
+            <span class="font-headline text-headline-md text-on-surface">Uptime Monitor</span>
+          </div>
+          <span class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary font-label text-label-lg">Add monitor</span>
+        </div>
+      </header>
+      <main class="max-w-6xl w-full mx-auto px-md sm:px-lg py-lg sm:py-xl flex flex-col gap-lg">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <div class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Total</span>
+            <span class="font-mono text-mono-lg text-on-surface tabular-nums">5</span>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Up</span>
+            <span class="font-mono text-mono-lg text-on-up-container tabular-nums">3</span>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant">Down</span>
+            <span class="font-mono text-mono-lg text-on-down-container tabular-nums">1</span>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div class="fixed inset-0 bg-surface/80 flex items-center justify-center p-md z-50">
+      <!-- COMPONENT: modal-standard -->
+      <div
+        data-component-id="modal-standard"
+        data-component-type="modal"
+        data-component-variant="standard"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="add-monitor-title"
+        aria-describedby="add-monitor-desc"
+        class="w-full max-w-md bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-lg"
+      >
+        <header class="flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs">
+            <h1 id="add-monitor-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Add monitor</h1>
+            <p id="add-monitor-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Check an HTTP or HTTPS endpoint on a fixed interval.</p>
+          </div>
+          <a
+            href="../dashboard/Dashboard.html"
+            aria-label="Close dialog"
+            class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </a>
+        </header>
+
+        <form id="add-monitor-form" novalidate class="flex flex-col gap-md">
+          <!-- Name -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Name</span>
+            <input
+              id="monitor-name"
+              type="text"
+              value="Billing gRPC Gateway"
+              placeholder="Payments API"
+              class="w-full rounded bg-surface-container-low border border-outline-variant px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+            >
+            <span id="name-error" role="alert" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-on-down-container">Enter a monitor name.</span>
+          </label>
+
+          <!-- URL (with clear validation error example) -->
+          <label data-component-id="input-field-error" data-component-type="input-field" data-component-variant="url" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">URL</span>
+            <input
+              id="monitor-url"
+              type="url"
+              value="ftp://billing.acme-pay.dev/health"
+              placeholder="https://api.example.com/health"
+              aria-invalid="true"
+              aria-describedby="url-error"
+              class="w-full rounded bg-surface-container-low border border-down px-md py-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-down focus:ring-1 focus:ring-down focus:outline-none"
+            >
+            <span id="url-error" role="alert" data-design-text-token="body-sm" class="font-body text-body-sm text-on-down-container">URL must start with http:// or https://.</span>
+          </label>
+
+          <!-- Interval in seconds (minimum 30, with clear validation error example) -->
+          <label data-component-id="input-field-error" data-component-type="input-field" data-component-variant="number" class="flex flex-col gap-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Interval (seconds)</span>
+            <input
+              id="monitor-interval"
+              type="number"
+              min="30"
+              value="15"
+              placeholder="60"
+              aria-invalid="true"
+              aria-describedby="interval-error"
+              class="w-full rounded bg-surface-container-low border border-down px-md py-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-down focus:ring-1 focus:ring-down focus:outline-none tabular-nums"
+            >
+            <span id="interval-error" role="alert" data-design-text-token="body-sm" class="font-body text-body-sm text-on-down-container">Check interval must be at least 30 seconds.</span>
+          </label>
+
+          <footer class="flex items-center justify-end gap-sm pt-sm">
+            <a
+              href="../dashboard/Dashboard.html"
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              class="inline-flex items-center justify-center px-md py-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest"
+            >
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+            </a>
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="submit"
+              class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Create monitor</span>
+            </button>
+          </footer>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('add-monitor-form');
+      var nameInput = document.getElementById('monitor-name');
+      var urlInput = document.getElementById('monitor-url');
+      var intervalInput = document.getElementById('monitor-interval');
+      var nameErr = document.getElementById('name-error');
+      var urlErr = document.getElementById('url-error');
+      var intervalErr = document.getElementById('interval-error');
+
+      function validate() {
+        var valid = true;
+        if (!nameInput.value.trim()) {
+          nameErr.removeAttribute('hidden');
+          nameInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        } else {
+          nameErr.setAttribute('hidden', '');
+          nameInput.removeAttribute('aria-invalid');
+        }
+
+        var urlVal = urlInput.value.trim();
+        if (!/^https?:\/\/.+/i.test(urlVal)) {
+          urlErr.removeAttribute('hidden');
+          urlInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        } else {
+          urlErr.setAttribute('hidden', '');
+          urlInput.removeAttribute('aria-invalid');
+        }
+
+        var intervalVal = parseInt(intervalInput.value, 10);
+        if (isNaN(intervalVal) || intervalVal < 30) {
+          intervalErr.removeAttribute('hidden');
+          intervalInput.setAttribute('aria-invalid', 'true');
+          valid = false;
+        } else {
+          intervalErr.setAttribute('hidden', '');
+          intervalInput.removeAttribute('aria-invalid');
+        }
+        return valid;
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          if (!validate()) {
+            e.preventDefault();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

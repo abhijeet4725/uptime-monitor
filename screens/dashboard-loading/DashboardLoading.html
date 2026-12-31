@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uptime Monitor — Loading State</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-md sm:px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-accent text-headline-lg" aria-hidden="true">dns</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Uptime Monitor</h1>
+        </div>
+        <button
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary opacity-40 cursor-not-allowed"
+        >
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add monitor</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-md sm:px-lg py-lg sm:py-xl flex flex-col gap-lg" aria-busy="true" aria-label="Loading monitors">
+      <!-- Skeleton summary cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-md items-stretch">
+        <div data-component-id="skeleton-card" data-component-type="skeleton" data-component-variant="card" aria-busy="true" aria-label="Loading total count" class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <div aria-hidden="true" class="h-3 w-16 rounded-sm bg-surface-container-highest"></div>
+          <div aria-hidden="true" class="h-8 w-12 rounded-sm bg-surface-container-highest"></div>
+        </div>
+        <div data-component-id="skeleton-card" data-component-type="skeleton" data-component-variant="card" aria-busy="true" aria-label="Loading up count" class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <div aria-hidden="true" class="h-3 w-12 rounded-sm bg-surface-container-highest"></div>
+          <div aria-hidden="true" class="h-8 w-12 rounded-sm bg-surface-container-highest"></div>
+        </div>
+        <div data-component-id="skeleton-card" data-component-type="skeleton" data-component-variant="card" aria-busy="true" aria-label="Loading down count" class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+          <div aria-hidden="true" class="h-3 w-14 rounded-sm bg-surface-container-highest"></div>
+          <div aria-hidden="true" class="h-8 w-12 rounded-sm bg-surface-container-highest"></div>
+        </div>
+      </section>
+
+      <!-- Skeleton monitor rows -->
+      <section class="flex flex-col gap-sm">
+        <div class="bg-surface-container border border-outline-variant rounded-md p-md grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+          <div class="md:col-span-4 flex flex-col gap-xs">
+            <div class="h-4 w-36 rounded-sm bg-surface-container-highest"></div>
+            <div class="h-3 w-56 rounded-sm bg-surface-container-high"></div>
+          </div>
+          <div class="md:col-span-2"><div class="h-6 w-14 rounded bg-surface-container-highest"></div></div>
+          <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-md p-md grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+          <div class="md:col-span-4 flex flex-col gap-xs">
+            <div class="h-4 w-44 rounded-sm bg-surface-container-highest"></div>
+            <div class="h-3 w-64 rounded-sm bg-surface-container-high"></div>
+          </div>
+          <div class="md:col-span-2"><div class="h-6 w-16 rounded bg-surface-container-highest"></div></div>
+          <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-md p-md grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+          <div class="md:col-span-4 flex flex-col gap-xs">
+            <div class="h-4 w-32 rounded-sm bg-surface-container-highest"></div>
+            <div class="h-3 w-52 rounded-sm bg-surface-container-high"></div>
+          </div>
+          <div class="md:col-span-2"><div class="h-6 w-14 rounded bg-surface-container-highest"></div></div>
+          <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-md p-md grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+          <div class="md:col-span-4 flex flex-col gap-xs">
+            <div class="h-4 w-40 rounded-sm bg-surface-container-highest"></div>
+            <div class="h-3 w-60 rounded-sm bg-surface-container-high"></div>
+          </div>
+          <div class="md:col-span-2"><div class="h-6 w-24 rounded bg-surface-container-highest"></div></div>
+          <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+          <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -3,339 +3,659 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Monitors — PulseWatch</title>
+  <title>Monitors</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" src="tailwind.config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
-  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
-  <script>
-    try {
-      if (localStorage.getItem('pw-theme') === 'dark') {
-        document.documentElement.classList.add('dark');
-      }
-    } catch (e) {}
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
 </head>
-<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased transition-colors duration-state-change ease-state-change">
+<body class="bg-surface text-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col">
-    <!-- App Header -->
-    <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-      <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-gutter-md">
-          <a href="index.html" class="inline-flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary rounded-sm">
-            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary">
-              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
-            </span>
-            <span class="font-headline text-headline-md" data-design-text-token="headline-md">PulseWatch</span>
-          </a>
+    <main id="dashboard-main" class="flex-1 max-w-6xl w-full mx-auto px-md sm:px-lg py-lg sm:py-xl flex flex-col gap-lg" aria-busy="true" aria-label="Loading monitors">
+      <header class="flex flex-col gap-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Know when your site goes down.</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-2xl">Add a URL and it gets checked on your chosen interval. See status, response time and recent failures.</p>
+      </header>
 
-          <div id="header-summary" hidden class="hidden sm:inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
-            <span id="header-summary-dot" class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
-            <span id="header-summary-text" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm"></span>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-gutter-sm">
-          <!-- COMPONENT: button-icon -->
-          <button
-            id="theme-toggle"
-            data-component-id="button-icon"
-            data-component-type="button"
-            data-component-variant="icon"
-            type="button"
-            aria-label="Toggle color theme"
-            class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change"
-          >
-            <span id="theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
-          </button>
-
-          <!-- COMPONENT: button-with-icon -->
-          <a
-            href="add.html"
-            data-component-id="button-with-icon"
-            data-component-type="button"
-            data-component-variant="with-icon"
-            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-opacity duration-state-change ease-state-change"
-          >
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
-            <span class="font-body text-label-lg" data-design-text-token="label-lg">Add monitor</span>
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md sm:px-gutter-lg py-gutter-xl sm:py-section">
-      <!-- Page Title & Filter Bar -->
-      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-lg mb-gutter-xl">
-        <div class="flex flex-col gap-gutter-xs">
-          <h1 class="font-display text-display-lg-mobile sm:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">Monitors</h1>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-md">
-            Live endpoint availability and recent response times across your services.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter monitors by status">
-          <button
-            type="button"
-            data-filter="all"
-            aria-pressed="true"
-            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change"
-          >
-            <span data-design-text-token="label-lg">All</span>
-            <span id="count-all" class="font-label text-label-sm tabular-nums opacity-85" data-design-text-token="label-sm">0</span>
-          </button>
-          <button
-            type="button"
-            data-filter="up"
-            aria-pressed="false"
-            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change"
-          >
-            <span class="w-2 h-2 rounded-full bg-light-up dark:bg-dark-up" aria-hidden="true"></span>
-            <span data-design-text-token="label-lg">Up</span>
-            <span id="count-up" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">0</span>
-          </button>
-          <button
-            type="button"
-            data-filter="down"
-            aria-pressed="false"
-            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change"
-          >
-            <span class="w-2 h-2 rounded-full bg-light-down dark:bg-dark-down" aria-hidden="true"></span>
-            <span data-design-text-token="label-lg">Down</span>
-            <span id="count-down" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">0</span>
-          </button>
-          <button
-            type="button"
-            data-filter="pending"
-            aria-pressed="false"
-            class="filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change"
-          >
-            <span class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
-            <span data-design-text-token="label-lg">Pending</span>
-            <span id="count-pending" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">0</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- Error Banner -->
-      <div id="list-error" hidden role="alert" class="mb-gutter-lg rounded-lg border border-light-down dark:border-dark-down bg-light-down-container dark:bg-dark-down-container text-light-on-down-container dark:text-dark-on-down-container px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-gutter-sm min-w-0">
-          <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">error</span>
-          <span id="list-error-text" class="font-body text-body-md"></span>
-        </div>
-        <button id="retry-btn" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs min-h-[36px] rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-label-lg hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+      <!-- Error banner -->
+      <div id="list-error" hidden role="alert" class="bg-down-container border border-down/30 rounded-md px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+        <span id="list-error-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-down-container min-w-0"></span>
+        <button
+          id="retry-btn"
+          type="button"
+          class="inline-flex items-center justify-center px-md py-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent font-label text-label-sm transition-colors duration-state-change ease-state-change"
+        >
           Retry
         </button>
       </div>
 
-      <!-- Loading State -->
-      <div id="list-loading" class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center">
-        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Loading monitors…</p>
+      <!-- Loading state (no summary cards) -->
+      <div id="state-loading" class="flex flex-col gap-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+          <div class="h-10 w-full sm:max-w-sm rounded bg-surface-container border border-outline-variant"></div>
+          <button
+            type="button"
+            disabled
+            class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary opacity-40 cursor-not-allowed shrink-0"
+          >
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add monitor</span>
+          </button>
+        </div>
+
+        <section class="flex flex-col gap-sm">
+          <div class="bg-surface-container border border-outline-variant rounded-md p-md grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+            <div class="md:col-span-4 flex flex-col gap-xs">
+              <div class="h-4 w-36 rounded-sm bg-surface-container-highest"></div>
+              <div class="h-3 w-56 rounded-sm bg-surface-container-high"></div>
+            </div>
+            <div class="md:col-span-2"><div class="h-6 w-14 rounded bg-surface-container-highest"></div></div>
+            <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-md p-md grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+            <div class="md:col-span-4 flex flex-col gap-xs">
+              <div class="h-4 w-44 rounded-sm bg-surface-container-highest"></div>
+              <div class="h-3 w-64 rounded-sm bg-surface-container-high"></div>
+            </div>
+            <div class="md:col-span-2"><div class="h-6 w-16 rounded bg-surface-container-highest"></div></div>
+            <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-md p-md grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+            <div class="md:col-span-4 flex flex-col gap-xs">
+              <div class="h-4 w-32 rounded-sm bg-surface-container-highest"></div>
+              <div class="h-3 w-52 rounded-sm bg-surface-container-high"></div>
+            </div>
+            <div class="md:col-span-2"><div class="h-6 w-14 rounded bg-surface-container-highest"></div></div>
+            <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-md p-md grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+            <div class="md:col-span-4 flex flex-col gap-xs">
+              <div class="h-4 w-40 rounded-sm bg-surface-container-highest"></div>
+              <div class="h-3 w-60 rounded-sm bg-surface-container-high"></div>
+            </div>
+            <div class="md:col-span-2"><div class="h-6 w-24 rounded bg-surface-container-highest"></div></div>
+            <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-1 md:ml-auto"><div class="h-4 w-10 rounded-sm bg-surface-container-highest"></div></div>
+            <div class="md:col-span-2 md:ml-auto"><div class="h-4 w-16 rounded-sm bg-surface-container-highest"></div></div>
+          </div>
+        </section>
       </div>
 
-      <!-- Empty State -->
-      <div id="list-empty" hidden class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
-        <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">No monitors yet</p>
-        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">Add an HTTP or HTTPS endpoint to start tracking its availability and response times.</p>
-        <a href="add.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 font-body text-label-lg transition-opacity duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
-          <span>Add monitor</span>
-        </a>
-      </div>
+      <!-- Loaded dashboard content -->
+      <div id="state-loaded" hidden class="flex flex-col gap-lg">
+        <!-- Empty state (no summary cards) -->
+        <section id="state-empty" hidden aria-label="No monitors" class="bg-surface-container border border-outline-variant rounded-md px-lg py-xl flex flex-col items-center text-center gap-md">
+          <div class="flex flex-col gap-xs max-w-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No monitors yet</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Add an HTTP or HTTPS endpoint to start tracking uptime, status codes, and response times.</p>
+          </div>
+          <button
+            id="empty-add-btn"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-opacity duration-state-change ease-state-change"
+          >
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add monitor</span>
+          </button>
+        </section>
 
-      <!-- Filtered Empty State -->
-      <div id="list-filter-empty" hidden class="rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center">
-        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">No monitors match this filter.</p>
-      </div>
+        <!-- Populated dashboard (status banner + search/add row + monitor list) -->
+        <div id="state-populated" hidden class="flex flex-col gap-lg">
+          <section id="status-banner" hidden aria-label="Overall status" role="status" class="bg-pending-container border border-outline-variant rounded-md px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span id="status-banner-dot" class="w-2 h-2 rounded-full bg-pending shrink-0" aria-hidden="true"></span>
+              <span id="status-banner-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface"></span>
+              <span id="status-banner-detail" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant"></span>
+            </div>
+            <span id="status-banner-counts" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums"></span>
+          </section>
 
-      <!-- Monitor Cards Grid -->
-      <section id="monitor-grid" hidden aria-label="Monitor list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch"></section>
+          <section aria-label="Filter and actions" class="flex flex-col gap-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <input
+                id="monitor-search"
+                type="search"
+                placeholder="Search by name or URL"
+                aria-label="Search monitors by name or URL"
+                class="w-full sm:max-w-sm bg-surface-container border border-outline-variant rounded px-md py-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:outline-none focus-visible:ring-1 focus-visible:ring-accent transition-colors duration-state-change ease-state-change"
+              />
+              <button
+                id="open-add-btn"
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                type="button"
+                class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-opacity duration-state-change ease-state-change shrink-0"
+              >
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Add monitor</span>
+              </button>
+            </div>
+            <div class="flex justify-end">
+              <span id="last-refreshed" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Last refreshed 0s ago</span>
+            </div>
+          </section>
+
+          <section aria-label="Monitors" class="flex flex-col gap-sm">
+            <div class="hidden md:grid md:grid-cols-12 gap-md px-md py-xs text-on-surface-variant">
+              <div class="col-span-4"><span data-design-text-token="label-sm" class="font-label text-label-sm">Monitor</span></div>
+              <div class="col-span-2"><span data-design-text-token="label-sm" class="font-label text-label-sm">Status</span></div>
+              <div class="col-span-1 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm">Code</span></div>
+              <div class="col-span-2 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm">Response</span></div>
+              <div class="col-span-1 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm">Interval</span></div>
+              <div class="col-span-2 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm">Last checked</span></div>
+            </div>
+
+            <div id="monitor-list" class="flex flex-col gap-sm"></div>
+
+            <div id="no-search-results" hidden class="bg-surface-container border border-outline-variant rounded-md p-lg text-center">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">No monitors match your search.</p>
+            </div>
+          </section>
+        </div>
+      </div>
     </main>
+  </div>
+
+  <!-- Add Monitor Dialog state -->
+  <div id="add-dialog-backdrop" hidden class="fixed inset-0 bg-surface/80 flex items-center justify-center p-md z-50">
+    <div
+      id="add-dialog"
+      data-component-id="modal-standard"
+      data-component-type="modal"
+      data-component-variant="standard"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="add-monitor-title"
+      aria-describedby="add-monitor-desc"
+      class="w-full max-w-md bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-lg"
+    >
+      <header class="flex items-start justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h2 id="add-monitor-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Add monitor</h2>
+          <p id="add-monitor-desc" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Check an HTTP or HTTPS endpoint on a fixed interval.</p>
+        </div>
+        <button
+          id="close-add-btn"
+          type="button"
+          aria-label="Close dialog"
+          class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent text-headline-md leading-none"
+        >
+          ×
+        </button>
+      </header>
+
+      <form id="add-monitor-form" novalidate class="flex flex-col gap-md">
+        <div id="form-server-error" hidden role="alert" class="rounded bg-down-container border border-down/30 px-md py-sm">
+          <span id="form-server-error-text" data-design-text-token="body-sm" class="font-body text-body-sm text-on-down-container"></span>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Name</span>
+          <input
+            id="monitor-name"
+            type="text"
+            placeholder="Payments API"
+            aria-describedby="name-error"
+            class="w-full rounded bg-surface-container-low border border-outline-variant px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+          >
+          <span id="name-error" role="alert" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-on-down-container">Enter a monitor name.</span>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">URL</span>
+          <input
+            id="monitor-url"
+            type="url"
+            placeholder="https://api.example.com/health"
+            aria-describedby="url-error"
+            class="w-full rounded bg-surface-container-low border border-outline-variant px-md py-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none"
+          >
+          <span id="url-error" role="alert" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-on-down-container">URL must start with http:// or https://.</span>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Interval (seconds)</span>
+          <input
+            id="monitor-interval"
+            type="number"
+            min="30"
+            step="1"
+            value="60"
+            placeholder="60"
+            aria-describedby="interval-error"
+            class="w-full rounded bg-surface-container-low border border-outline-variant px-md py-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none tabular-nums"
+          >
+          <span id="interval-error" role="alert" hidden data-design-text-token="body-sm" class="font-body text-body-sm text-on-down-container">Check interval must be at least 30 seconds.</span>
+        </label>
+
+        <footer class="flex items-center justify-end gap-sm pt-sm">
+          <button
+            id="cancel-add-btn"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            type="button"
+            class="inline-flex items-center justify-center px-md py-sm rounded bg-surface-container-high text-on-surface border border-outline-variant hover:bg-surface-container-highest focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+          </button>
+          <button
+            id="submit-add-btn"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="submit"
+            class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary hover:opacity-90 disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <span id="submit-add-label" data-design-text-token="label-lg" class="font-label text-label-lg">Create monitor</span>
+          </button>
+        </footer>
+      </form>
+    </div>
   </div>
 
   <script src="app.js"></script>
   <script>
     (function () {
       'use strict';
-      const PW = window.PulseWatch;
-      PW.initThemeToggle();
+      const UI = window.UptimeUI;
 
-      const headerSummary = document.getElementById('header-summary');
-      const headerSummaryDot = document.getElementById('header-summary-dot');
-      const headerSummaryText = document.getElementById('header-summary-text');
-      const countAll = document.getElementById('count-all');
-      const countUp = document.getElementById('count-up');
-      const countDown = document.getElementById('count-down');
-      const countPending = document.getElementById('count-pending');
-      const filterBtns = document.querySelectorAll('.filter-btn');
+      const mainEl = document.getElementById('dashboard-main');
+      const openAddBtn = document.getElementById('open-add-btn');
+      const emptyAddBtn = document.getElementById('empty-add-btn');
+
       const errorBox = document.getElementById('list-error');
       const errorText = document.getElementById('list-error-text');
       const retryBtn = document.getElementById('retry-btn');
-      const loadingBox = document.getElementById('list-loading');
-      const emptyBox = document.getElementById('list-empty');
-      const filterEmptyBox = document.getElementById('list-filter-empty');
-      const grid = document.getElementById('monitor-grid');
 
-      let activeFilter = 'all';
+      const loadingState = document.getElementById('state-loading');
+      const loadedState = document.getElementById('state-loaded');
+      const emptyState = document.getElementById('state-empty');
+      const populatedState = document.getElementById('state-populated');
+
+      const banner = document.getElementById('status-banner');
+      const bannerDot = document.getElementById('status-banner-dot');
+      const bannerTitle = document.getElementById('status-banner-title');
+      const bannerDetail = document.getElementById('status-banner-detail');
+      const bannerCounts = document.getElementById('status-banner-counts');
+
+      const searchInput = document.getElementById('monitor-search');
+      const lastRefreshedEl = document.getElementById('last-refreshed');
+      const monitorListEl = document.getElementById('monitor-list');
+      const noSearchResultsEl = document.getElementById('no-search-results');
+
+      const dialogBackdrop = document.getElementById('add-dialog-backdrop');
+      const closeAddBtn = document.getElementById('close-add-btn');
+      const cancelAddBtn = document.getElementById('cancel-add-btn');
+      const addForm = document.getElementById('add-monitor-form');
+      const nameInput = document.getElementById('monitor-name');
+      const urlInput = document.getElementById('monitor-url');
+      const intervalInput = document.getElementById('monitor-interval');
+      const nameErr = document.getElementById('name-error');
+      const urlErr = document.getElementById('url-error');
+      const intervalErr = document.getElementById('interval-error');
+      const formServerError = document.getElementById('form-server-error');
+      const formServerErrorText = document.getElementById('form-server-error-text');
+      const submitAddBtn = document.getElementById('submit-add-btn');
+      const submitAddLabel = document.getElementById('submit-add-label');
+
+      const validInputClass = 'w-full rounded bg-surface-container-low border border-outline-variant px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none';
+      const invalidInputClass = 'w-full rounded bg-surface-container-low border border-down px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-down focus:ring-1 focus:ring-down focus:outline-none';
+      const validMonoClass = 'w-full rounded bg-surface-container-low border border-outline-variant px-md py-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:ring-1 focus:ring-accent focus:outline-none';
+      const invalidMonoClass = 'w-full rounded bg-surface-container-low border border-down px-md py-sm font-mono text-mono-md text-on-surface placeholder:text-on-surface-variant focus:border-down focus:ring-1 focus:ring-down focus:outline-none';
+
       let monitorsData = [];
       let hasLoadedOnce = false;
+      let isFetching = false;
+      let lastRefreshedMs = null;
+      let lastFocusedBeforeDialog = null;
 
-      const activeBtnClass = 'filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change';
-      const inactiveBtnClass = 'filter-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[36px] rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-body text-label-lg transition-colors duration-state-change ease-state-change';
+      function statusRank(status) {
+        if (status === 'down') return 0;
+        if (status === 'pending') return 1;
+        return 2;
+      }
 
-      function updateFilterButtons() {
-        filterBtns.forEach(function (btn) {
-          const active = btn.getAttribute('data-filter') === activeFilter;
-          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-          btn.className = active ? activeBtnClass : inactiveBtnClass;
-          const badge = btn.querySelector('[id^="count-"]');
-          if (badge) {
-            badge.className = active
-              ? 'font-label text-label-sm tabular-nums opacity-85'
-              : 'font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant';
-          }
+      function sortMonitors(list) {
+        return list.slice().sort(function (a, b) {
+          const rankDiff = statusRank(UI.monitorStatus(a.latest_check)) - statusRank(UI.monitorStatus(b.latest_check));
+          if (rankDiff !== 0) return rankDiff;
+          return Number(a.id) - Number(b.id);
         });
       }
 
-      function renderCounts(list) {
+      function updateLastRefreshedLabel() {
+        if (lastRefreshedMs === null) return;
+        lastRefreshedEl.textContent = 'Last refreshed ' + UI.formatRelativeTime(lastRefreshedMs);
+      }
+
+      function renderBanner(list) {
+        const downMonitors = [];
         let up = 0;
-        let down = 0;
         let pending = 0;
+
         list.forEach(function (m) {
-          const s = PW.monitorStatus(m.latest_check);
-          if (s === 'up') up++;
-          else if (s === 'down') down++;
-          else pending++;
+          const s = UI.monitorStatus(m.latest_check);
+          if (s === 'down') downMonitors.push(m);
+          else if (s === 'up') up += 1;
+          else pending += 1;
         });
 
-        countAll.textContent = String(list.length);
-        countUp.textContent = String(up);
-        countDown.textContent = String(down);
-        countPending.textContent = String(pending);
-
+        const down = downMonitors.length;
         if (list.length === 0) {
-          headerSummary.setAttribute('hidden', '');
+          banner.setAttribute('hidden', '');
           return;
         }
-        const parts = [up + ' UP', down + ' DOWN'];
-        if (pending > 0) parts.push(pending + ' PENDING');
-        headerSummaryText.textContent = parts.join(' · ');
+
+        const countParts = [up + ' up', down + ' down'];
+        if (pending > 0) countParts.push(pending + ' pending');
+        bannerCounts.textContent = countParts.join(' · ');
+
         if (down > 0) {
-          headerSummaryDot.className = 'w-2 h-2 rounded-full bg-light-down dark:bg-dark-down';
+          banner.className = 'bg-down-container border border-down/30 rounded-md px-md py-sm flex flex-wrap items-center justify-between gap-sm';
+          bannerDot.className = 'w-2 h-2 rounded-full bg-down shrink-0';
+          bannerTitle.className = 'font-title text-title-md text-on-down-container';
+          bannerTitle.textContent = down === 1 ? '1 monitor down' : down + ' monitors down';
+          if (down === 1) {
+            bannerDetail.textContent = downMonitors[0].name + ' is currently unreachable.';
+          } else {
+            bannerDetail.textContent = downMonitors[0].name + ' and ' + (down - 1) + ' other' + (down - 1 === 1 ? '' : 's') + ' are currently unreachable.';
+          }
         } else if (up > 0) {
-          headerSummaryDot.className = 'w-2 h-2 rounded-full bg-light-up dark:bg-dark-up';
+          banner.className = 'bg-up-container border border-up/30 rounded-md px-md py-sm flex flex-wrap items-center justify-between gap-sm';
+          bannerDot.className = 'w-2 h-2 rounded-full bg-up shrink-0';
+          bannerTitle.className = 'font-title text-title-md text-on-up-container';
+          bannerTitle.textContent = 'All monitors up';
+          bannerDetail.textContent = pending > 0
+            ? pending + ' waiting for first check.'
+            : 'All checked endpoints responded normally.';
         } else {
-          headerSummaryDot.className = 'w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline';
+          banner.className = 'bg-pending-container border border-outline-variant rounded-md px-md py-sm flex flex-wrap items-center justify-between gap-sm';
+          bannerDot.className = 'w-2 h-2 rounded-full bg-pending shrink-0';
+          bannerTitle.className = 'font-title text-title-md text-on-surface';
+          bannerTitle.textContent = 'Waiting for first checks';
+          bannerDetail.textContent = 'No check results have been recorded yet.';
         }
-        headerSummary.removeAttribute('hidden');
+
+        banner.removeAttribute('hidden');
       }
 
-      function buildCard(m) {
-        const status = PW.monitorStatus(m.latest_check);
-        const resp = PW.formatCardResponse(m.latest_check);
-        const lastChecked = m.latest_check ? PW.formatRelativeTime(m.latest_check.checked_at) : 'Never';
-        const respClass = resp.isError
-          ? 'font-mono text-mono-md tabular-nums text-light-down dark:text-dark-down'
-          : 'font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface';
+      function buildMonitorRow(m) {
+        const latest = m.latest_check;
+        const status = UI.monitorStatus(latest);
+        const codeText = latest && latest.status_code !== undefined && latest.status_code !== null
+          ? String(latest.status_code)
+          : '—';
+        const codeClass = status === 'down' && codeText !== '—'
+          ? 'font-mono text-mono-md text-on-down-container tabular-nums'
+          : (codeText === '—'
+            ? 'font-mono text-mono-md text-on-surface-variant tabular-nums'
+            : 'font-mono text-mono-md text-on-surface tabular-nums');
 
-        return PW.el('a', {
+        const resp = UI.formatCardResponse(latest);
+        const respClass = resp.isError
+          ? 'font-mono text-mono-md text-on-down-container tabular-nums'
+          : (!latest
+            ? 'font-mono text-mono-md text-on-surface-variant tabular-nums'
+            : 'font-mono text-mono-md text-on-surface tabular-nums');
+
+        const lastCheckedText = latest
+          ? 'checked ' + UI.formatRelativeTime(latest.checked_at)
+          : 'Never';
+        const lastCheckedTitle = latest ? UI.formatLocalDateTime(latest.checked_at) : '';
+
+        return UI.el('a', {
           href: 'detail.html?id=' + encodeURIComponent(m.id),
-          'data-status': status,
+          'data-monitor-row': '',
           'data-component-id': 'card-interactive',
           'data-component-type': 'card',
           'data-component-variant': 'interactive',
-          className: 'monitor-card h-full flex flex-col justify-between rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm hover:border-light-primary dark:hover:border-dark-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change',
+          className: 'block bg-surface-container border border-outline-variant rounded-md p-md hover:bg-surface-container-high hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change',
         }, [
-          PW.el('header', { className: 'flex items-start justify-between gap-gutter-md mb-gutter-lg' }, [
-            PW.el('div', { className: 'min-w-0 flex flex-col gap-gutter-xs' }, [
-              PW.el('h2', { className: 'font-title text-title-sm text-light-on-surface dark:text-dark-on-surface', textContent: m.name }),
-              PW.el('p', { className: 'font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant truncate', textContent: m.url }),
+          UI.el('div', { className: 'grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center' }, [
+            UI.el('div', { className: 'md:col-span-4 flex flex-col gap-xs min-w-0' }, [
+              UI.el('span', { 'data-design-text-token': 'title-md', className: 'font-title text-title-md text-on-surface', textContent: m.name }),
+              UI.el('span', { 'data-design-text-token': 'mono-sm', className: 'font-mono text-mono-sm text-on-surface-variant break-all', textContent: m.url }),
             ]),
-            PW.createStatusBadge(status),
-          ]),
-          PW.el('div', { className: 'grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant' }, [
-            PW.el('div', { className: 'flex flex-col gap-gutter-xs' }, [
-              PW.el('span', { className: 'font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant', textContent: 'Response' }),
-              PW.el('span', { className: respClass, textContent: resp.text }),
+            UI.el('div', { className: 'md:col-span-2 flex items-center' }, [
+              UI.createStatusBadge(status),
             ]),
-            PW.el('div', { className: 'flex flex-col gap-gutter-xs' }, [
-              PW.el('span', { className: 'font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant', textContent: 'Last checked' }),
-              PW.el('span', { className: 'font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface', textContent: lastChecked }),
-            ]),
-            PW.el('div', { className: 'flex flex-col gap-gutter-xs text-right' }, [
-              PW.el('span', { className: 'font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant', textContent: 'Interval' }),
-              PW.el('span', { className: 'font-mono text-mono-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant', textContent: PW.formatInterval(m.interval_seconds) }),
+            UI.el('div', { className: 'grid grid-cols-2 gap-sm md:contents pt-xs md:pt-0 border-t border-outline-variant md:border-t-0' }, [
+              UI.el('div', { className: 'md:col-span-1 md:text-right flex md:block justify-between' }, [
+                UI.el('span', { className: 'md:hidden font-label text-label-sm text-on-surface-variant', textContent: 'Code' }),
+                UI.el('span', { 'data-design-text-token': 'mono-md', className: codeClass, textContent: codeText }),
+              ]),
+              UI.el('div', { className: 'md:col-span-2 md:text-right flex md:block justify-between' }, [
+                UI.el('span', { className: 'md:hidden font-label text-label-sm text-on-surface-variant', textContent: 'Response' }),
+                UI.el('span', { 'data-design-text-token': 'mono-md', className: respClass, textContent: resp.text }),
+              ]),
+              UI.el('div', { className: 'md:col-span-1 md:text-right flex md:block justify-between' }, [
+                UI.el('span', { className: 'md:hidden font-label text-label-sm text-on-surface-variant', textContent: 'Interval' }),
+                UI.el('span', { 'data-design-text-token': 'mono-md', className: 'font-mono text-mono-md text-on-surface-variant tabular-nums', textContent: UI.formatInterval(m.interval_seconds) }),
+              ]),
+              UI.el('div', { className: 'md:col-span-2 md:text-right flex md:block justify-between' }, [
+                UI.el('span', { className: 'md:hidden font-label text-label-sm text-on-surface-variant', textContent: 'Last checked' }),
+                UI.el('span', {
+                  'data-design-text-token': 'mono-sm',
+                  className: 'font-mono text-mono-sm text-on-surface-variant tabular-nums',
+                  title: lastCheckedTitle || null,
+                  textContent: lastCheckedText,
+                }),
+              ]),
             ]),
           ]),
         ]);
       }
 
-      function renderGrid() {
-        PW.clear(grid);
+      function renderList() {
+        UI.clear(monitorListEl);
         if (monitorsData.length === 0) {
-          grid.setAttribute('hidden', '');
-          filterEmptyBox.setAttribute('hidden', '');
-          emptyBox.removeAttribute('hidden');
+          populatedState.setAttribute('hidden', '');
+          emptyState.removeAttribute('hidden');
           return;
         }
-        emptyBox.setAttribute('hidden', '');
+        emptyState.setAttribute('hidden', '');
+        populatedState.removeAttribute('hidden');
 
-        const filtered = monitorsData.filter(function (m) {
-          return activeFilter === 'all' || PW.monitorStatus(m.latest_check) === activeFilter;
+        // Preserve current search query across refreshes.
+        const q = searchInput.value.trim().toLowerCase();
+        const sorted = sortMonitors(monitorsData);
+        const filtered = sorted.filter(function (m) {
+          if (!q) return true;
+          return m.name.toLowerCase().indexOf(q) !== -1 || m.url.toLowerCase().indexOf(q) !== -1;
         });
 
         if (filtered.length === 0) {
-          grid.setAttribute('hidden', '');
-          filterEmptyBox.removeAttribute('hidden');
+          noSearchResultsEl.removeAttribute('hidden');
           return;
         }
-
-        filterEmptyBox.setAttribute('hidden', '');
+        noSearchResultsEl.setAttribute('hidden', '');
         filtered.forEach(function (m) {
-          grid.appendChild(buildCard(m));
+          monitorListEl.appendChild(buildMonitorRow(m));
         });
-        grid.removeAttribute('hidden');
       }
 
       async function loadMonitors() {
+        if (isFetching) return;
+        isFetching = true;
         try {
-          const data = await PW.apiRequest('/monitors');
+          const data = await UI.apiRequest('/monitors');
           monitorsData = Array.isArray(data) ? data : [];
           hasLoadedOnce = true;
+          lastRefreshedMs = Date.now();
+
           errorBox.setAttribute('hidden', '');
-          loadingBox.setAttribute('hidden', '');
-          renderCounts(monitorsData);
-          renderGrid();
+          loadingState.setAttribute('hidden', '');
+          loadedState.removeAttribute('hidden');
+          mainEl.removeAttribute('aria-busy');
+          mainEl.setAttribute('aria-label', 'Monitors dashboard');
+
+          renderBanner(monitorsData);
+          renderList();
+          updateLastRefreshedLabel();
         } catch (err) {
-          loadingBox.setAttribute('hidden', '');
+          loadingState.setAttribute('hidden', '');
+          mainEl.removeAttribute('aria-busy');
+          mainEl.setAttribute('aria-label', 'Monitors dashboard');
           errorText.textContent = err.message || 'Failed to load monitors.';
           errorBox.removeAttribute('hidden');
           if (!hasLoadedOnce) {
-            grid.setAttribute('hidden', '');
-            emptyBox.setAttribute('hidden', '');
-            filterEmptyBox.setAttribute('hidden', '');
+            loadedState.setAttribute('hidden', '');
           }
+        } finally {
+          isFetching = false;
         }
       }
 
-      filterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          activeFilter = btn.getAttribute('data-filter');
-          updateFilterButtons();
-          if (hasLoadedOnce) renderGrid();
-        });
+      function setFieldValidity(input, errEl, isValid, isMono, msg) {
+        if (isValid) {
+          errEl.setAttribute('hidden', '');
+          input.removeAttribute('aria-invalid');
+          input.className = isMono ? validMonoClass : validInputClass;
+        } else {
+          if (msg) errEl.textContent = msg;
+          errEl.removeAttribute('hidden');
+          input.setAttribute('aria-invalid', 'true');
+          input.className = isMono ? invalidMonoClass : invalidInputClass;
+        }
+      }
+
+      function resetDialogValidation() {
+        formServerError.setAttribute('hidden', '');
+        formServerErrorText.textContent = '';
+        setFieldValidity(nameInput, nameErr, true, false);
+        setFieldValidity(urlInput, urlErr, true, true);
+        setFieldValidity(intervalInput, intervalErr, true, true);
+      }
+
+      function openDialog() {
+        lastFocusedBeforeDialog = document.activeElement;
+        addForm.reset();
+        intervalInput.value = '60';
+        resetDialogValidation();
+        submitAddBtn.disabled = false;
+        submitAddLabel.textContent = 'Create monitor';
+        dialogBackdrop.removeAttribute('hidden');
+        nameInput.focus();
+      }
+
+      function closeDialog() {
+        if (dialogBackdrop.hasAttribute('hidden')) return;
+        dialogBackdrop.setAttribute('hidden', '');
+        if (lastFocusedBeforeDialog && typeof lastFocusedBeforeDialog.focus === 'function') {
+          lastFocusedBeforeDialog.focus();
+        }
+      }
+
+      function validateForm() {
+        let valid = true;
+
+        const name = nameInput.value.trim();
+        if (!name) {
+          setFieldValidity(nameInput, nameErr, false, false, 'Enter a monitor name.');
+          valid = false;
+        } else {
+          setFieldValidity(nameInput, nameErr, true, false);
+        }
+
+        const urlVal = urlInput.value.trim();
+        let urlOk = false;
+        if (urlVal) {
+          try {
+            const parsed = new URL(urlVal);
+            urlOk = (parsed.protocol === 'http:' || parsed.protocol === 'https:') && Boolean(parsed.hostname);
+          } catch (e) {
+            urlOk = false;
+          }
+        }
+        if (!urlOk) {
+          setFieldValidity(urlInput, urlErr, false, true, 'URL must start with http:// or https:// and include a host.');
+          valid = false;
+        } else {
+          setFieldValidity(urlInput, urlErr, true, true);
+        }
+
+        const intervalRaw = intervalInput.value.trim();
+        const intervalVal = Number(intervalRaw);
+        if (!intervalRaw || !Number.isInteger(intervalVal) || intervalVal < 30) {
+          setFieldValidity(intervalInput, intervalErr, false, true, 'Check interval must be at least 30 seconds.');
+          valid = false;
+        } else {
+          setFieldValidity(intervalInput, intervalErr, true, true);
+        }
+
+        return { valid: valid, name: name, url: urlVal, intervalSeconds: intervalVal };
+      }
+
+      openAddBtn.addEventListener('click', openDialog);
+      emptyAddBtn.addEventListener('click', openDialog);
+      closeAddBtn.addEventListener('click', closeDialog);
+      cancelAddBtn.addEventListener('click', closeDialog);
+
+      dialogBackdrop.addEventListener('click', function (e) {
+        if (e.target === dialogBackdrop) closeDialog();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !dialogBackdrop.hasAttribute('hidden')) {
+          closeDialog();
+        }
+      });
+
+      addForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        formServerError.setAttribute('hidden', '');
+
+        const result = validateForm();
+        if (!result.valid) return;
+
+        submitAddBtn.disabled = true;
+        submitAddLabel.textContent = 'Creating…';
+
+        try {
+          await UI.apiRequest('/monitors', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: result.name,
+              url: result.url,
+              interval_seconds: result.intervalSeconds,
+            }),
+          });
+          closeDialog();
+          await loadMonitors();
+        } catch (err) {
+          formServerErrorText.textContent = err.message || 'Failed to create monitor.';
+          formServerError.removeAttribute('hidden');
+          submitAddBtn.disabled = false;
+          submitAddLabel.textContent = 'Create monitor';
+        }
+      });
+
+      searchInput.addEventListener('input', function () {
+        if (hasLoadedOnce) renderList();
       });
 
       retryBtn.addEventListener('click', function () {
         loadMonitors();
       });
 
-      updateFilterButtons();
       loadMonitors();
       setInterval(loadMonitors, 15000);
+      setInterval(updateLastRefreshedLabel, 1000);
     })();
   </script>
 </body>

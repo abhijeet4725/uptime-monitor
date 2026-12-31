@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uptime Monitor — Empty State</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-md sm:px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-accent text-headline-lg" aria-hidden="true">dns</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Uptime Monitor</h1>
+        </div>
+        <a
+          href="../add-monitor-dialog/AddMonitorDialog.html"
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-opacity duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add monitor</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-md sm:px-lg py-lg sm:py-xl flex flex-col gap-lg">
+      <!-- Summary cards (all 0) -->
+      <section aria-label="Monitor summary" class="grid grid-cols-1 sm:grid-cols-3 gap-md items-stretch">
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+          <header>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total</span>
+          </header>
+          <div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">0</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+          <header class="flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-up" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Up</span>
+          </header>
+          <div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface-variant tabular-nums">0</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+          <header class="flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-down" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Down</span>
+          </header>
+          <div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface-variant tabular-nums">0</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Empty State -->
+      <section aria-label="No monitors" class="bg-surface-container border border-outline-variant rounded-md px-lg py-xl flex flex-col items-center text-center gap-md">
+        <div class="w-12 h-12 rounded-md bg-surface-container-high border border-outline-variant flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-surface-variant text-headline-lg" aria-hidden="true">monitor_heart</span>
+        </div>
+        <div class="flex flex-col gap-xs max-w-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No monitors yet</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Add an HTTP or HTTPS endpoint to start tracking uptime, status codes, and response times.</p>
+        </div>
+        <a
+          href="../add-monitor-dialog/AddMonitorDialog.html"
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-opacity duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add monitor</span>
+        </a>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

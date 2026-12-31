@@ -3,26 +3,6 @@
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  function initThemeToggle() {
-    const themeBtn = document.getElementById('theme-toggle');
-    const themeIcon = document.getElementById('theme-icon');
-    if (!themeBtn || !themeIcon) return;
-
-    function syncIcon() {
-      const isDark = document.documentElement.classList.contains('dark');
-      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
-    }
-
-    syncIcon();
-    themeBtn.addEventListener('click', function () {
-      const isDark = document.documentElement.classList.toggle('dark');
-      try {
-        localStorage.setItem('pw-theme', isDark ? 'dark' : 'light');
-      } catch (e) {}
-      syncIcon();
-    });
-  }
-
   async function apiRequest(path, options) {
     const res = await fetch(path, options);
     if (res.status === 204) return null;
@@ -107,23 +87,23 @@
     let variant;
 
     if (status === 'up') {
-      wrapClass = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-up-container dark:bg-dark-up-container text-light-on-up-container dark:text-dark-on-up-container shrink-0';
-      dotClass = 'w-2 h-2 rounded-full bg-light-up dark:bg-dark-up';
+      wrapClass = 'inline-flex items-center gap-xs px-sm py-xs rounded bg-up-container text-on-up-container shrink-0';
+      dotClass = 'w-2 h-2 rounded-full bg-up';
       label = 'Up';
       id = 'badge-up';
       variant = 'success';
     } else if (status === 'down') {
-      wrapClass = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-down-container dark:bg-dark-down-container text-light-on-down-container dark:text-dark-on-down-container shrink-0';
-      dotClass = 'w-2 h-2 rounded-full bg-light-down dark:bg-dark-down';
+      wrapClass = 'inline-flex items-center gap-xs px-sm py-xs rounded bg-down-container text-on-down-container shrink-0';
+      dotClass = 'w-2 h-2 rounded-full bg-down';
       label = 'Down';
       id = 'badge-down';
       variant = 'error';
     } else {
-      wrapClass = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0';
-      dotClass = 'w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline';
-      label = 'Pending';
+      wrapClass = 'inline-flex items-center gap-xs px-sm py-xs rounded bg-pending-container text-on-pending-container shrink-0';
+      dotClass = 'w-2 h-2 rounded-full bg-pending';
+      label = 'Not checked yet';
       id = 'badge-pending';
-      variant = 'neutral';
+      variant = 'status';
     }
 
     return el('span', {
@@ -134,7 +114,7 @@
       className: wrapClass,
     }, [
       el('span', { className: dotClass, 'aria-hidden': 'true' }),
-      el('span', { className: 'font-label text-label-sm uppercase', textContent: label }),
+      el('span', { 'data-design-text-token': 'label-sm', className: 'font-label text-label-sm', textContent: label }),
     ]);
   }
 
@@ -145,31 +125,80 @@
 
   function formatInterval(seconds) {
     if (!seconds || seconds <= 0) return '—';
-    if (seconds >= 3600 && seconds % 3600 === 0) return (seconds / 3600) + 'h';
-    if (seconds >= 60 && seconds % 60 === 0) return (seconds / 60) + 'm';
-    return seconds + 's';
+    return seconds + ' s';
   }
 
-  function formatTimestamp(iso) {
+  function formatCount(n) {
+    if (n === null || n === undefined || Number.isNaN(Number(n))) return '—';
+    return Number(n).toLocaleString();
+  }
+
+  function formatMs(ms) {
+    if (ms === null || ms === undefined || Number.isNaN(Number(ms))) return '—';
+    return Number(ms).toLocaleString() + ' ms';
+  }
+
+  function formatUptime(pct) {
+    if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return '—';
+    return Number(pct).toFixed(2) + '%';
+  }
+
+  function getLocalTimezone() {
+    try {
+      const parts = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' }).formatToParts(new Date());
+      const tz = parts.find(function (p) { return p.type === 'timeZoneName'; });
+      return tz ? tz.value : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function formatLocalDateTime(iso) {
     if (!iso) return '—';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '—';
     return d.toLocaleString(undefined, {
+      year: 'numeric',
       month: 'short',
       day: '2-digit',
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
-      hour12: false,
+      hourCycle: 'h23',
+      timeZoneName: 'short',
     });
   }
 
-  function formatRelativeTime(iso) {
-    if (!iso) return 'Never';
+  function formatLocalTime(iso) {
+    if (!iso) return '—';
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return '—';
-    const diffSec = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
-    if (diffSec < 10) return 'Just now';
+    return d.toLocaleTimeString(undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+      timeZoneName: 'short',
+    });
+  }
+
+  function formatLocalShortTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    return d.toLocaleTimeString(undefined, {
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    });
+  }
+
+  function formatRelativeTime(isoOrMs) {
+    if (isoOrMs === null || isoOrMs === undefined || isoOrMs === '') return 'Never';
+    const ts = typeof isoOrMs === 'number' ? isoOrMs : Date.parse(isoOrMs);
+    if (Number.isNaN(ts)) return '—';
+    const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+    if (diffSec < 1) return '0s ago';
     if (diffSec < 60) return diffSec + 's ago';
     const diffMin = Math.floor(diffSec / 60);
     if (diffMin < 60) return diffMin + 'm ago';
@@ -189,18 +218,100 @@
       return { text: 'Error', isError: true };
     }
     return {
-      text: check.response_time_ms + ' ms',
+      text: formatMs(check.response_time_ms),
       isError: !check.is_up,
     };
   }
 
-  function formatUptime(pct) {
-    if (pct === null || pct === undefined) return '—';
-    return pct.toFixed(2) + '%';
+  function formatDuration(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    if (totalSec < 60) return totalSec + 's';
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const minutes = Math.floor((totalSec % 3600) / 60);
+    const seconds = totalSec % 60;
+    const pad = function (v) { return v < 10 ? '0' + v : String(v); };
+
+    if (days > 0) return days + 'd ' + pad(hours) + 'h ' + pad(minutes) + 'm';
+    if (hours > 0) return hours + 'h ' + pad(minutes) + 'm ' + pad(seconds) + 's';
+    return minutes + 'm ' + pad(seconds) + 's';
   }
 
-  window.PulseWatch = {
-    initThemeToggle: initThemeToggle,
+  function formatCheckError(check) {
+    if (!check) return '—';
+    const hasCode = check.status_code !== undefined && check.status_code !== null;
+    const errText = check.error ? String(check.error) : '';
+    if (hasCode && errText) {
+      if (errText.indexOf(String(check.status_code)) !== -1) return errText;
+      return check.status_code + ': ' + errText;
+    }
+    if (errText) return errText;
+    if (hasCode && !check.is_up) return 'HTTP ' + check.status_code;
+    return '—';
+  }
+
+  // Builds incidents from consecutive failed checks in an API checks array (newest first).
+  function groupIncidents(checksNewestFirst) {
+    if (!Array.isArray(checksNewestFirst) || checksNewestFirst.length === 0) return [];
+    const series = checksNewestFirst.slice().reverse(); // oldest -> newest
+    const incidents = [];
+    let current = null;
+
+    series.forEach(function (c, i) {
+      if (!c.is_up) {
+        if (!current) {
+          current = {
+            startTime: c.checked_at,
+            lastFailedTime: c.checked_at,
+            endTime: null,
+            ongoing: true,
+            startsAtOldest: i === 0,
+            failedChecks: 1,
+            error: formatCheckError(c),
+          };
+        } else {
+          current.lastFailedTime = c.checked_at;
+          current.failedChecks += 1;
+          const nextErr = formatCheckError(c);
+          if (nextErr !== '—') current.error = nextErr;
+        }
+      } else if (current) {
+        current.ongoing = false;
+        current.endTime = c.checked_at;
+        incidents.push(current);
+        current = null;
+      }
+    });
+
+    if (current) {
+      incidents.push(current);
+    }
+
+    const nowMs = Date.now();
+    incidents.forEach(function (inc) {
+      const startMs = Date.parse(inc.startTime);
+      const endMs = inc.ongoing
+        ? Math.max(nowMs, Date.parse(inc.lastFailedTime))
+        : Date.parse(inc.endTime);
+      inc.durationMs = (Number.isNaN(startMs) || Number.isNaN(endMs))
+        ? 0
+        : Math.max(0, endMs - startMs);
+    });
+
+    return incidents.reverse(); // newest incident first
+  }
+
+  function formatIncidentDuration(incident) {
+    const dur = formatDuration(incident.durationMs);
+    if (incident.ongoing) {
+      return incident.startsAtOldest
+        ? 'Ongoing (at least ' + dur + ')'
+        : 'Ongoing (' + dur + ')';
+    }
+    return incident.startsAtOldest ? 'at least ' + dur : dur;
+  }
+
+  window.UptimeUI = {
     apiRequest: apiRequest,
     el: el,
     svgEl: svgEl,
@@ -208,9 +319,18 @@
     createStatusBadge: createStatusBadge,
     monitorStatus: monitorStatus,
     formatInterval: formatInterval,
-    formatTimestamp: formatTimestamp,
+    formatCount: formatCount,
+    formatMs: formatMs,
+    formatUptime: formatUptime,
+    getLocalTimezone: getLocalTimezone,
+    formatLocalDateTime: formatLocalDateTime,
+    formatLocalTime: formatLocalTime,
+    formatLocalShortTime: formatLocalShortTime,
     formatRelativeTime: formatRelativeTime,
     formatCardResponse: formatCardResponse,
-    formatUptime: formatUptime,
+    formatDuration: formatDuration,
+    formatCheckError: formatCheckError,
+    groupIncidents: groupIncidents,
+    formatIncidentDuration: formatIncidentDuration,
   };
 })();

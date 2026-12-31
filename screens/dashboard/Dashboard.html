@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uptime Monitor — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="max-w-6xl mx-auto px-md sm:px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-accent text-headline-lg" aria-hidden="true">dns</span>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Uptime Monitor</h1>
+        </div>
+        <!-- COMPONENT: button-with-icon -->
+        <button
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          type="button"
+          class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-primary text-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-opacity duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Add monitor</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-md sm:px-lg py-lg sm:py-xl flex flex-col gap-lg">
+      <!-- Overall status banner -->
+      <section aria-label="Overall status" role="status" class="bg-down-container border border-down/30 rounded-md px-md py-sm flex flex-wrap items-center justify-between gap-sm">
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="w-2 h-2 rounded-full bg-down shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-down-container">1 monitor down</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Webhooks Ingest is currently unreachable.</span>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3 up · 1 down · 1 pending</span>
+      </section>
+
+      <!-- Summary cards -->
+      <section aria-label="Monitor summary" class="grid grid-cols-1 sm:grid-cols-3 gap-md items-stretch">
+        <!-- COMPONENT: card-outlined -->
+        <article
+          data-component-id="card-outlined"
+          data-component-type="card"
+          data-component-variant="outlined"
+          class="h-full bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs"
+        >
+          <header>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total</span>
+          </header>
+          <div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">5</span>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-outlined -->
+        <article
+          data-component-id="card-outlined"
+          data-component-type="card"
+          data-component-variant="outlined"
+          class="h-full bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs"
+        >
+          <header class="flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-up" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Up</span>
+          </header>
+          <div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-up-container tabular-nums">3</span>
+          </div>
+        </article>
+
+        <!-- COMPONENT: card-outlined -->
+        <article
+          data-component-id="card-outlined"
+          data-component-type="card"
+          data-component-variant="outlined"
+          class="h-full bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-xs"
+        >
+          <header class="flex items-center gap-xs">
+            <span class="w-2 h-2 rounded-full bg-down" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Down</span>
+          </header>
+          <div>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-down-container tabular-nums">1</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Search and last refreshed -->
+      <section aria-label="Filter monitors" class="flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+        <div class="relative w-full sm:max-w-sm">
+          <span class="material-symbols-outlined text-on-surface-variant text-headline-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input
+            id="monitor-search"
+            type="search"
+            placeholder="Search by name or URL"
+            aria-label="Search monitors by name or URL"
+            class="w-full bg-surface-container border border-outline-variant rounded pl-10 pr-md py-sm text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change ease-state-change"
+          />
+        </div>
+        <div class="flex items-center gap-xs text-on-surface-variant">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">Last refreshed 8s ago</span>
+        </div>
+      </section>
+
+      <!-- Monitor list (down monitors shown first) -->
+      <section aria-label="Monitors" class="flex flex-col gap-sm">
+        <div class="hidden md:grid md:grid-cols-12 gap-md px-md py-xs text-on-surface-variant">
+          <div class="col-span-4"><span data-design-text-token="label-sm" class="font-label text-label-sm">Monitor</span></div>
+          <div class="col-span-2"><span data-design-text-token="label-sm" class="font-label text-label-sm">Status</span></div>
+          <div class="col-span-1 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm">Code</span></div>
+          <div class="col-span-2 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm">Response</span></div>
+          <div class="col-span-1 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm">Interval</span></div>
+          <div class="col-span-2 text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm">Last checked</span></div>
+        </div>
+
+        <div id="monitor-list" class="flex flex-col gap-sm">
+          <!-- Row 1: Down (shown first) -->
+          <a
+            href="../monitor-details/MonitorDetails.html"
+            data-monitor-row
+            data-name="webhooks ingest"
+            data-url="https://webhooks.acme-pay.dev/events"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="block bg-surface-container border border-outline-variant rounded-md p-md hover:bg-surface-container-high hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+              <div class="md:col-span-4 flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Webhooks Ingest</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant break-all">https://webhooks.acme-pay.dev/events</span>
+              </div>
+              <div class="md:col-span-2 flex items-center">
+                <span data-component-id="badge-down" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-down-container text-on-down-container">
+                  <span class="w-2 h-2 rounded-full bg-down" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Down</span>
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-sm md:contents pt-xs md:pt-0 border-t border-outline-variant md:border-t-0">
+                <div class="md:col-span-1 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Code</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-down-container tabular-nums">502</span>
+                </div>
+                <div class="md:col-span-2 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Response</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">1,420 ms</span>
+                </div>
+                <div class="md:col-span-1 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Interval</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">60 s</span>
+                </div>
+                <div class="md:col-span-2 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Last checked</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">checked 12s ago</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Row 2: Up -->
+          <a
+            href="../monitor-details/MonitorDetails.html"
+            data-monitor-row
+            data-name="payments api"
+            data-url="https://api.acme-pay.dev/health"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="block bg-surface-container border border-outline-variant rounded-md p-md hover:bg-surface-container-high hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+              <div class="md:col-span-4 flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Payments API</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant break-all">https://api.acme-pay.dev/health</span>
+              </div>
+              <div class="md:col-span-2 flex items-center">
+                <span data-component-id="badge-up" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-up-container text-on-up-container">
+                  <span class="w-2 h-2 rounded-full bg-up" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Up</span>
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-sm md:contents pt-xs md:pt-0 border-t border-outline-variant md:border-t-0">
+                <div class="md:col-span-1 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Code</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">200</span>
+                </div>
+                <div class="md:col-span-2 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Response</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">84 ms</span>
+                </div>
+                <div class="md:col-span-1 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Interval</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">30 s</span>
+                </div>
+                <div class="md:col-span-2 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Last checked</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">checked 20s ago</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Row 3: Up -->
+          <a
+            href="../monitor-details/MonitorDetails.html"
+            data-monitor-row
+            data-name="auth service"
+            data-url="https://auth.internal.acme.dev/ping"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="block bg-surface-container border border-outline-variant rounded-md p-md hover:bg-surface-container-high hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+              <div class="md:col-span-4 flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Auth Service</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant break-all">https://auth.internal.acme.dev/ping</span>
+              </div>
+              <div class="md:col-span-2 flex items-center">
+                <span data-component-id="badge-up" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-up-container text-on-up-container">
+                  <span class="w-2 h-2 rounded-full bg-up" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Up</span>
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-sm md:contents pt-xs md:pt-0 border-t border-outline-variant md:border-t-0">
+                <div class="md:col-span-1 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Code</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">200</span>
+                </div>
+                <div class="md:col-span-2 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Response</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">42 ms</span>
+                </div>
+                <div class="md:col-span-1 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Interval</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">30 s</span>
+                </div>
+                <div class="md:col-span-2 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Last checked</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">checked 41s ago</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Row 4: Up -->
+          <a
+            href="../monitor-details/MonitorDetails.html"
+            data-monitor-row
+            data-name="cdn edge us"
+            data-url="https://cdn-edge-us.acme.dev/status"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="block bg-surface-container border border-outline-variant rounded-md p-md hover:bg-surface-container-high hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+              <div class="md:col-span-4 flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">CDN Edge US</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant break-all">https://cdn-edge-us.acme.dev/status</span>
+              </div>
+              <div class="md:col-span-2 flex items-center">
+                <span data-component-id="badge-up" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-up-container text-on-up-container">
+                  <span class="w-2 h-2 rounded-full bg-up" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Up</span>
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-sm md:contents pt-xs md:pt-0 border-t border-outline-variant md:border-t-0">
+                <div class="md:col-span-1 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Code</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">200</span>
+                </div>
+                <div class="md:col-span-2 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Response</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">31 ms</span>
+                </div>
+                <div class="md:col-span-1 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Interval</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">120 s</span>
+                </div>
+                <div class="md:col-span-2 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Last checked</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">checked 1m ago</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <!-- Row 5: Not checked yet -->
+          <a
+            href="../monitor-details/MonitorDetails.html"
+            data-monitor-row
+            data-name="staging worker"
+            data-url="https://staging-worker.acme.dev/healthz"
+            data-component-id="card-interactive"
+            data-component-type="card"
+            data-component-variant="interactive"
+            class="block bg-surface-container border border-outline-variant rounded-md p-md hover:bg-surface-container-high hover:border-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-state-change ease-state-change"
+          >
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-sm md:gap-md md:items-center">
+              <div class="md:col-span-4 flex flex-col gap-xs min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Staging Worker</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant break-all">https://staging-worker.acme.dev/healthz</span>
+              </div>
+              <div class="md:col-span-2 flex items-center">
+                <span data-component-id="badge-pending" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded bg-pending-container text-on-pending-container">
+                  <span class="w-2 h-2 rounded-full bg-pending" aria-hidden="true"></span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Not checked yet</span>
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-sm md:contents pt-xs md:pt-0 border-t border-outline-variant md:border-t-0">
+                <div class="md:col-span-1 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Code</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">—</span>
+                </div>
+                <div class="md:col-span-2 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Response</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">—</span>
+                </div>
+                <div class="md:col-span-1 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Interval</span>
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">60 s</span>
+                </div>
+                <div class="md:col-span-2 md:text-right flex md:block justify-between">
+                  <span class="md:hidden font-label text-label-sm text-on-surface-variant">Last checked</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Never</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <div id="no-search-results" hidden class="bg-surface-container border border-outline-variant rounded-md p-lg text-center">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">No monitors match your search.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var input = document.getElementById('monitor-search');
+      var rows = document.querySelectorAll('[data-monitor-row]');
+      var empty = document.getElementById('no-search-results');
+      if (!input || !rows.length) return;
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var visible = 0;
+        rows.forEach(function (row) {
+          var name = row.getAttribute('data-name') || '';
+          var url = row.getAttribute('data-url') || '';
+          var match = !q || name.indexOf(q) !== -1 || url.indexOf(q) !== -1;
+          if (match) {
+            row.removeAttribute('hidden');
+            visible += 1;
+          } else {
+            row.setAttribute('hidden', '');
+          }
+        });
+        if (empty) {
+          if (visible === 0) empty.removeAttribute('hidden');
+          else empty.setAttribute('hidden', '');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
